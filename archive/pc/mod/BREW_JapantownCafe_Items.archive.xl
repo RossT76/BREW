@@ -1,0 +1,5 @@
+factories:
+  - brew\items\brew_items_factory.csv
+localization:
+  onscreens:
+    en-us: brew\items\en-us.json

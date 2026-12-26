@@ -1,0 +1,110 @@
+{
+  "Header": {
+    "WolvenKitVersion": "8.16.0",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2310,
+    "DataType": "CR2W",
+    "ArchiveFileName": ""
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "BREW Coffee",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Coffee-Name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Freshly poured in Japantown. Strong enough to get you through one more gig.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Coffee-Desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "BREW Tea",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Tea-Name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "A hot cup to go from BREW. Calm, for a few minutes at least.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Tea-Desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "BREW Water",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Water-Name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Clean bottled water from BREW. Rarer in Night City than it should be.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Water-Desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "BREW Sandwich",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Sandwich-Name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "A filling BREW wrap-style sandwich, made to eat on the move.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Sandwich-Desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "BREW Pastry",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Pastry-Name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "A warm, sweet pastry from the BREW counter.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-Pastry-Desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "BREW Noodle Pot",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-NoodlePot-Name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "A hot pot from BREW. Quick, salty and satisfying.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "BREW-NoodlePot-Desc"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

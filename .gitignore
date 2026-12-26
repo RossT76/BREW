@@ -1,0 +1,24 @@
+# Extracted vanilla game assets & temp workspaces
+extracted/
+_ref/
+_claude_temp/
+recolour/extracted/
+custom_assets/src/
+
+# Release archives & backups
+*.zip
+*.rar
+*.7z
+*.bak
+backups/
+before_packaging/
+
+# CET runtime files
+*.log
+db.sqlite3
+
+# Blender / OS / Editor files
+*.blend1
+Thumbs.db
+.DS_Store
+desktop.ini

@@ -1,0 +1,4 @@
+FastTravelPoints.BrewBar:
+  $base: FastTravelPoints.bls_nth_dataterm_01
+  displayName: "BREW"
+  district: Districts.JapanTown

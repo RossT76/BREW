@@ -1,0 +1,24 @@
+BREW - JAPANTOWN CAFE: CHANGE LOG
+
+1.0.5 - Self service menu fix.
+- Each vending machine now offers all three of its items, not just one.
+- The buttons show BREW pictures, sized to fit the machine.
+- The BREW name on printed artwork is now always coffee brown with no background behind it. The vending machines, Self Service sign and item pictures are redrawn to suit, and the umbrella edge flaps are cream.
+- The sign over the door has new solid brown BREW letters, lit from behind in orange.
+- All six items now have their own BREW models, so what drops into the tray matches what you bought.
+- Inventory pictures now fit their slots.
+
+1.0.4 - Self service is open inside the cafe.
+- Four BREW vending machines at the back of the room behind the cafe: two for drinks, two for food, with a Self Service sign.
+- Six new items: BREW Coffee, Tea, Water, Sandwich, Pastry and Noodle Pot, each with its own inventory icon.
+
+1.0.3 - BREW colours outside the cafe.
+- Tables and chairs: black is now BREW coffee brown, and the glows on the table tops and chair bases are BREW orange.
+- Patio umbrellas: orange canopy, coffee brown pole and frame, and the cup and BREW logo around the edge.
+- Planter pots and bins: now BREW orange.
+- Queue barrier ropes: red changed to BREW orange.
+- Only the cafe's own furniture changes. The same objects elsewhere in Night City are not affected.
+
+1.0.2 - Removed leftover rubbish that could still be seen from across the street (barrels, a trolley and a dumpster). Turned the fast travel terminal to face the street.
+
+1.0.0 - First release.

@@ -1,0 +1,278 @@
+# BREW - Japantown Cafe (game 2.51 with Phantom Liberty)
+# Loads the cafe, and removes the original front, tarps, pipe pieces, light and rubbish
+streaming:
+  blocks:
+  - flesh_and_chrome\all.streamingblock
+  sectors:
+  - path: base\worlds\03_night_city\_compiled\default\exterior_-5_7_0_1.streamingsector
+    expectedNodes: 1819
+    nodeDeletions:
+    - index: 1358
+      type: worldCookedCollisionNode
+      expectedActors: 18
+      actorDeletions:
+      - 9
+      - 10
+    - index: 1409
+      type: worldCookedCollisionNode
+      expectedActors: 128
+      actorDeletions:
+      - 94
+      - 98
+      - 99
+    - index: 563
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 6
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    - index: 745
+      type: worldCookedStaticMeshNode
+    - index: 277
+      type: worldCookedGenericProxyMeshNode
+    - index: 396
+      type: worldEntityProxyMeshNode
+    - index: 719
+      type: worldCookedStaticMeshNode
+    - index: 720
+      type: worldCookedStaticMeshNode
+    - index: 721
+      type: worldCookedStaticMeshNode
+    - index: 729
+      type: worldCookedStaticMeshNode
+    - index: 301
+      type: worldCookedGenericProxyMeshNode
+  - path: base\worlds\03_night_city\_compiled\default\exterior_-9_14_0_0.streamingsector
+    expectedNodes: 914
+    nodeDeletions:
+    - index: 323
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 6
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    - index: 531
+      type: worldCookedStaticMeshNode
+    - index: 478
+      type: worldEntityNode
+    - index: 479
+      type: worldEntityNode
+    - index: 480
+      type: worldEntityNode
+    - index: 481
+      type: worldEntityNode
+    - index: 482
+      type: worldEntityNode
+    - index: 470
+      type: worldStaticSoundEmitterNode
+    - index: 471
+      type: worldStaticSoundEmitterNode
+    - index: 473
+      type: worldStaticSoundEmitterNode
+    - index: 307
+      type: worldInstancedDestructibleMeshNode
+    - index: 309
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 5
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    - index: 315
+      type: worldInstancedDestructibleMeshNode
+    - index: 332
+      type: worldInstancedDestructibleMeshNode
+    - index: 346
+      type: worldInstancedDestructibleMeshNode
+    - index: 351
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 3
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+    - index: 356
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 2
+      instanceDeletions:
+      - 0
+      - 1
+    - index: 364
+      type: worldInstancedDestructibleMeshNode
+    - index: 366
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 2
+      instanceDeletions:
+      - 0
+      - 1
+    - index: 379
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 2
+      instanceDeletions:
+      - 0
+      - 1
+    - index: 386
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 2
+      instanceDeletions:
+      - 0
+      - 1
+    - index: 404
+      type: worldInstancedDestructibleMeshNode
+    - index: 405
+      type: worldInstancedDestructibleMeshNode
+    - index: 418
+      type: worldInstancedDestructibleMeshNode
+    - index: 422
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 3
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+    - index: 423
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 4
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+      - 3
+    - index: 425
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 3
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+    - index: 449
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 3
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+    - index: 450
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 2
+      instanceDeletions:
+      - 0
+      - 1
+    - index: 454
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 3
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+    - index: 457
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 11
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+    - index: 421
+      type: worldInstancedDestructibleMeshNode
+      expectedInstances: 3
+      instanceDeletions:
+      - 0
+      - 1
+      - 2
+    - index: 365
+      type: worldInstancedDestructibleMeshNode
+    - index: 634
+      type: worldCookedStaticMeshNode
+    - index: 802
+      type: worldInstancedMeshNode
+      expectedInstances: 2
+      instanceDeletions:
+      - 0
+      - 1
+    - index: 794
+      type: worldInstancedMeshNode
+      expectedInstances: 2
+      instanceDeletions:
+      - 1
+      - 0
+    - index: 590
+      type: worldCookedStaticMeshNode
+    - index: 793
+      type: worldInstancedMeshNode
+      expectedInstances: 2
+      instanceDeletions:
+      - 1
+      - 0
+    - index: 624
+      type: worldCookedStaticMeshNode
+    - index: 206
+      type: worldCookedStaticDecalNode
+    - index: 497
+      type: worldEntityNode
+    - index: 721
+      type: worldCookedStaticMeshNode
+    - index: 731
+      type: worldCookedStaticMeshNode
+    - index: 641
+      type: worldCookedStaticMeshNode
+    - index: 642
+      type: worldCookedStaticMeshNode
+    - index: 716
+      type: worldCookedStaticMeshNode
+    - index: 728
+      type: worldCookedStaticMeshNode
+    - index: 128
+      type: worldStaticLightNode
+    - index: 530
+      type: worldCookedStaticMeshNode
+    - index: 38
+      type: worldCookedGenericProxyMeshNode
+  - path: base\worlds\03_night_city\_compiled\default\exterior_-3_3_0_2.streamingsector
+    expectedNodes: 2707
+    nodeDeletions:
+    - index: 100
+      type: worldCookedGenericProxyMeshNode
+  - path: base\worlds\03_night_city\_compiled\default\exterior_-9_15_0_0.streamingsector
+    expectedNodes: 1424
+    nodeDeletions:
+    - index: 299
+      type: worldFoliageNode
+      expectedActors: 15
+      actorDeletions:
+      - 3
+    - index: 300
+      type: worldFoliageNode
+      expectedActors: 13
+      actorDeletions:
+      - 2
+  - path: base\worlds\03_night_city\_compiled\default\exterior_-1_0_0_4.streamingsector
+    expectedNodes: 1597
+    nodeDeletions:
+    - index: 607
+      type: worldStaticOccluderMeshNode
+    - index: 1397
+      type: worldInstancedOccluderNode
+    - index: 1416
+      type: worldInstancedOccluderNode
+resource:
+  patch:
+    flesh_and_chrome\custom_devices.devices:
+    - base\worlds\03_night_city\_compiled\default\03_night_city.devices

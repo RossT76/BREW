@@ -1,0 +1,136 @@
+# BREW food and drink. Named zz_ so it loads after other consumable tweaks.
+
+Items.BREW_Coffee:
+  $base: Items.LowQualityDrink1
+  displayName: LocKey("BREW-Coffee-Name")
+  localizedDescription: LocKey("BREW-Coffee-Desc")
+  entityName: brew_drink_item
+  appearanceName: brew_coffee
+  icon:
+    $type: UIIcon_Record
+    atlasResourcePath: brew\items\icons.inkatlas
+    atlasPartName: coffee
+  tags:
+    - !append-once DarkFutureAnimatedConsumable
+    - !append-once DarkFutureAnimCoffeeTeaToGo
+
+Items.BREW_Tea:
+  $base: Items.LowQualityDrink2
+  displayName: LocKey("BREW-Tea-Name")
+  localizedDescription: LocKey("BREW-Tea-Desc")
+  entityName: brew_drink_item
+  appearanceName: brew_tea
+  icon:
+    $type: UIIcon_Record
+    atlasResourcePath: brew\items\icons.inkatlas
+    atlasPartName: tea
+  tags:
+    - !append-once DarkFutureAnimatedConsumable
+    - !append-once DarkFutureAnimCoffeeTeaToGo
+
+Items.BREW_Water:
+  $base: Items.GoodQualityDrink10
+  displayName: LocKey("BREW-Water-Name")
+  localizedDescription: LocKey("BREW-Water-Desc")
+  entityName: brew_drink_item
+  appearanceName: brew_water
+  icon:
+    $type: UIIcon_Record
+    atlasResourcePath: brew\items\icons.inkatlas
+    atlasPartName: water
+  tags:
+    - !append-once DarkFutureAnimatedConsumable
+    - !append-once DarkFutureAnimDrinkWaterBottle
+
+Items.BREW_Sandwich:
+  $base: Items.MediumQualityFood4
+  displayName: LocKey("BREW-Sandwich-Name")
+  localizedDescription: LocKey("BREW-Sandwich-Desc")
+  entityName: brew_food_item
+  appearanceName: brew_sandwich
+  icon:
+    $type: UIIcon_Record
+    atlasResourcePath: brew\items\icons.inkatlas
+    atlasPartName: sandwich
+  tags:
+    - !append-once DarkFutureAnimatedConsumable
+    - !append-once DarkFutureAnimFoodBurritoA
+
+Items.BREW_Pastry:
+  $base: Items.LowQualityFood8
+  displayName: LocKey("BREW-Pastry-Name")
+  localizedDescription: LocKey("BREW-Pastry-Desc")
+  entityName: brew_food_item
+  appearanceName: brew_pastry
+  icon:
+    $type: UIIcon_Record
+    atlasResourcePath: brew\items\icons.inkatlas
+    atlasPartName: pastry
+  tags:
+    - !append-once DarkFutureAnimatedConsumable
+    - !append-once DarkFutureAnimFoodPopTurd
+
+Items.BREW_NoodlePot:
+  $base: Items.LowQualityFood10
+  displayName: LocKey("BREW-NoodlePot-Name")
+  localizedDescription: LocKey("BREW-NoodlePot-Desc")
+  entityName: brew_food_item
+  appearanceName: brew_noodlepot
+  icon:
+    $type: UIIcon_Record
+    atlasResourcePath: brew\items\icons.inkatlas
+    atlasPartName: noodlepot
+  tags:
+    - !append-once DarkFutureAnimatedConsumable
+    - !append-once DarkFutureAnimFoodWontons
+
+# Vending machine stock
+BREW.VendingStock:
+  $type: gamedataConstantStatModifier_Record
+  modifierType: Additive
+  statType: BaseStats.Quantity
+  value: 20
+
+Vendors.BREW_Drinks:
+  $base: Vendors.NicolaVendor2
+  itemStock:
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Coffee
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Tea
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Water
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+
+Vendors.BREW_Food:
+  $base: Vendors.BurritoXXLVendor
+  itemStock:
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Sandwich
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Pastry
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_NoodlePot
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
