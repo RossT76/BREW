@@ -63,9 +63,29 @@ person('wa','_sq017__barista','brew_barista',{'l1_042_wa_skirt__apron_diner.mesh
 person('ma','_std_arr_medicstore_01','brew_server',{'t2_112_ma_jacket__foil_apron.mesh':('brew\\npc\\apron_server.mesh','default')})
 W='base\\workspots\\'
 WS=dict(rag=W+'bar\\bar\\generic__stand_bar_lean_front_rag__clean__01',glass=W+'bar\\ground\\generic__stand_glass__clean__01',wait=W+'common\\ground\\generic__stand_ground__wait__02',phone_stand=W+'common\\ground\\generic__stand_ground_cellphone__check_phone__01',burger=W+'diner\\chair_table\\generic__sit_chair_table_burger__eat__01',lean=W+'common\\chair_table\\generic__sit_chair_table_lean_front__sit_around__01',phone_sit=W+'common\\chair_table\\generic__sit_chair_table_lean_front_cellphone__check_phone__01',tablet=W+'common\\chair\\generic__sit_chair_tablet__read__01')
+MOVE=re.compile(r'step|turn|walk')
+def still(k,p):
+    # our own copy of the game's animation list: no walking in, no walking off, no bumps, and it never ends
+    D=json.load(open('/tmp/n/j/'+p.split('\\')[-1]+'.workspot.json')); w=D['Data']['RootChunk']['workspotTree']['Data']; root=w['rootEntry']['Data']
+    root['list']=[e for e in root['list'] if e['Data']['$type'] in('workSequence','workFastExit')]
+    def clean(e):
+        if 'list' not in e: return
+        keep=[i for i,x in enumerate(e['list']) if x['Data']['$type'] in('workSequence','workRandomList','workAnimClip') and not MOVE.search((x['Data'].get('animName') or {}).get('$value','') )]
+        if 'weights' in e: e['weights']=[e['weights'][i] for i in keep]; t=sum(e['weights']); e['weights']=[x/t for x in e['weights']]; e['dontRepeatLastAnims']=min(e['dontRepeatLastAnims'],max(0,len(keep)-1))
+        e['list']=[e['list'][i] for i in keep]
+        for x in e['list']: clean(x['Data'])
+    names=[]
+    for e in root['list']:
+        if e['Data']['$type']=='workSequence': clean(e['Data']); e['Data'].update(loopInfinitely=1,previousLoopInfinitely=1); root['idleAnim']=copy.deepcopy(e['Data']['idleAnim']); names.append((e['Data']['idleAnim']['$value'],[y['Data']['animName']['$value'] for x in e['Data']['list'] for y in x['Data'].get('list',[x])]))
+    w['initialCanUseExits']=0
+    H=set(re.findall(r'"HandleId": "(\d+)"',json.dumps(D))); assert not set(re.findall(r'"HandleRefId": "(\d+)"',json.dumps(D)))-H
+    assert len(names)==1 and names[0][1]; print(k,names[0][0],len(names[0][1]),'moves'); B.save(f'brew\\npc\\{k}.workspot',D); return names[0]
+USED={}
 for k,p in WS.items():
     assert os.path.exists('/tmp/n/raw/'+p.replace('\\','/')+'.workspot'),p
+    USED[k]=still(k,p)
     D=json.load(open('/tmp/n/ws/workspot_device.ent.json')); r=D['Data']['RootChunk']; n=0
     for c in r['components']+r['compiledData']['Data']['Chunks']:
-        if 'workspotResource' in c: c['workspotResource']['DepotPath'].update({'$storage':'string','$value':p+'.workspot'}); n+=1
+        if 'workspotResource' in c: c['workspotResource']['DepotPath'].update({'$storage':'string','$value':f'brew\\npc\\{k}.workspot'}); n+=1
     assert n==2; B.save(f'brew\\npc\\ws_{k}.ent',D)
+json.dump(USED,open('/tmp/c/used_anims.json','w'))

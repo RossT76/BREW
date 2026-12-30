@@ -37,6 +37,7 @@ for b in Y.BOX: col(*b)
 for i,(a,b) in enumerate(Y.bins): col(f'Bin_{i+1}',a,b,.2,.2,.4)
 for n,a,b,_ in Y.tables: col('Table_'+n,a,b,.41,.41,.40*Y.TS*1)
 for n,(a,b,f) in Y.chairs.items():
+    if n in Y.TAKEN: continue   # a solid box would push the seated guest out of the chair
     col('Chair_'+n,a,b,.29,.35,.33); s=N[-1]['Data']['compiledData']['Data']['Actors'][0]['Shapes'][0]; k,w=q(f+90); s['Rotation'].update(k=k,r=w); ND[-1]['Orientation'].update(k=k,r=w)
 for n,a,b,z,i,rad in Y.LIGHT:
     d=add(T_l,n,Y.world(a,b,z),0); d['intensity']=i; d['radius']=rad; d['color'].update(Red=255,Green=214,Blue=165)

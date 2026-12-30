@@ -9,18 +9,18 @@ def put(m,a,b,z=0,yaw=145.,s=1.,app='default',col=None,name=None): L.append(dict
 K='base\\environment\\decoration\\furniture\\kitchen\\rich_kitchen_furniture\\'; C='brew\\counter\\'; IT='brew\\items\\models\\'
 AF=17.44            # counter origin ; front face a=17.20, staff edge a=17.66
 put(C+'showcase.mesh',17.22,11.3,0,145); put(C+'shelves.mesh',17.22,11.3,0,145)
-put(C+'counter_a.mesh',AF,8.8,0,-35); put(C+'counter_a.mesh',AF,6.8,0,-35); put(C+'counter_c.mesh',AF,4.8,0,-35); put(C+'worktop.mesh',AF,8.8,0,-35)
+put(C+'counter_a.mesh',AF,8.8,0,-35); put(C+'counter_a.mesh',AF,6.8,0,-35); put(C+'counter_c.mesh',AF,4.8,0,-35); put(C+'worktop.mesh',AF,8.8,0,-35); put(C+'front_board.mesh',AF,8.8,0,-35)
 put(C+'counter_door.mesh',17.58,3.98,0,-125)   # local +x runs towards +a
-put(C+'end_panel.mesh',18.36,11.27,0,55); put(C+'front_logo.mesh',17.18,7.8,.66,145); put(C+'front_logo.mesh',17.18,5.8,.66,145)
-put(C+'menu.mesh',19.80,7.4,2.75,145)
-B=19.86; W='rich_wood'
+put(C+'end_panel.mesh',18.36,11.27,0,55); put(C+'front_logo.mesh',17.204,7.8,.55,145); put(C+'front_logo.mesh',17.204,5.6,.55,145)
+put(C+'menu.mesh',19.63,7.4,2.75,145)   # the visible brick is 23 cm in front of the wall's own position (a 19.64)
+B=19.66; W='rich_wood'
 b=11.3
 for k,(m,w) in enumerate((('rich_kitchen_furniutre_c',1.4),('rich_kitchen_furniutre_b',1.4),('rich_kitchen_furniutre_c',1.4),('rich_kitchen_furniutre_c',1.4),('rich_kitchen_furniutre_c',1.4),('rich_kitchen_furniutre_a',.61))):
     put(K+m+'.mesh',B,b,0,145,app=W); b=round(b-w,3)
 EA='base\\environment\\decoration\\electronics\\appliances\\'
 APP={}
 def app(m,*x,**k): put('?'+m,*x,**k)
-app('morgue_sink_a_tap_a',B-.12,9.55,.98,-35,.72)
+app('morgue_sink_a_tap_a',B-.14,9.55,.98,-35,.72)
 app('coffee_machine_d_neokitsch',B-.45,7.9,1.0,-35); app('coffee_machine_a',B-.45,7.2,1.0,145); app('coffee_machine_c',B-.45,6.5,1.0,145)
 app('kitchen_appliance_a',B-.45,5.7,1.0,145); app('kitchen_appliance_d',B-.45,11.0,1.0,145)
 app('takeout_cup_stack_a_empty',B-.35,7.6,1.0,0); app('takeout_cup_stack_b_empty',B-.35,6.95,1.0,0); app('takeout_cup_stack_a_empty',B-.35,6.85,1.0,40); app('takeout_cup_stack_b_empty',B-.55,6.15,1.0,0)
@@ -62,10 +62,10 @@ def onTable(m,ch,d,side,yaw=0):
     x,y=ahead(chairs[ch],d); f=math.radians(chairs[ch][2]); x+=math.cos(f)*side; y+=math.sin(f)*side; a,b=ab(x,y); put(IT+m+'.mesh',a,b,TT,yaw)
 # guests: workspot, position, yaw
 def seat(ch,d=.08): x,y=ahead(chairs[ch],d); a,b=ab(x,y); return a,b,chairs[ch][2]
-NP=[('barista','rag',17.98,5.95,145.,'f','stand_bar_lean0__rh_on_rag__01'),('server','glass',18.05,7.75,145.,'m','stand__lh_glass_rh_rag__01'),
+NP=[('barista','rag',18.0,5.95,145.,'f','stand_bar_lean0__rh_on_rag__01'),('server','glass',18.22,8.0,145.,'m','stand__lh_glass_rh_rag__01'),
  ('browse','wait',16.25,9.9,-35.,'m',None),('pickup','phone_stand',16.35,4.35,-35.,'f','stand__2h_phone__03'),
  ('eat',"burger",*seat('T1_1'),'m',None),('chat','lean',*seat('T1_2'),'f',None),('phone','phone_sit',*seat('T3_2'),'f','sit_chair_lean180__2h_phone__01'),('tablet','tablet',*seat('T2_1'),'f','sit_chair_lean180__read_tablet__01')]
 onTable('coffee','T1_1',.62,.25); onTable('coffee','T1_2',.55,-.24); onTable('pastry','T1_2',.60,.12,30); onTable('tea','T3_2',.55,.22); onTable('coffee','T2_1',.58,-.2); onTable('sandwich','T2_1',.62,.1,70)
 # colliders: centre a,b, half sizes along a,b, half height
-BOX=[('Counter_Front',17.45,7.55,.26,3.77,.556),('Counter_Door',18.31,3.97,.70,.24,.55),('Counter_End',18.36,11.27,.66,.05,.53),('Counter_Back',19.40,7.50,.46,3.82,.525)]
-LIGHT=[('Counter_Light_1',17.9,10.0,2.6,260,5.5),('Counter_Light_2',17.9,7.6,2.6,260,5.5),('Counter_Light_3',17.9,5.0,2.6,260,5.5),('Display_Light_1',17.40,10.6,.93,30,1.2),('Display_Light_2',17.40,9.5,.93,30,1.2),('Tables_Light_1',6.9,9.9,2.4,140,5),('Tables_Light_2',3.0,10.2,2.4,140,5),('Tables_Light_3',6.4,6.0,2.4,140,5),('Tables_Light_4',2.6,6.0,2.4,140,5)]
+BOX=[('Counter_Front',17.37,7.55,.18,3.77,.556),('Counter_Door',18.31,3.97,.70,.24,.55),('Counter_End',18.36,11.27,.66,.05,.53),('Counter_Back',19.22,7.50,.46,3.82,.525)]
+LIGHT=[('Counter_Front_Light_1',15.7,9.6,2.6,200,4.5),('Counter_Front_Light_2',15.7,7.2,2.6,200,4.5),('Counter_Front_Light_3',15.7,4.8,2.6,200,4.5),('Counter_Light_1',17.9,10.0,2.6,260,5.5),('Counter_Light_2',17.9,7.6,2.6,260,5.5),('Counter_Light_3',17.9,5.0,2.6,260,5.5),('Display_Light_1',17.40,10.6,.93,30,1.2),('Display_Light_2',17.40,9.5,.93,30,1.2),('Tables_Light_1',6.9,9.9,2.4,140,5),('Tables_Light_2',3.0,10.2,2.4,140,5),('Tables_Light_3',6.4,6.0,2.4,140,5),('Tables_Light_4',2.6,6.0,2.4,140,5)]

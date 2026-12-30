@@ -21,7 +21,8 @@ OWN=dict(
  front_logo=('signs',[quad((.45,0,.15),(-.45,0,.15),(-.45,0,-.15),(.45,0,-.15),(910,1030,2038,1406))]),
  label_order=('signs',label((920,1440,1481,1591))), label_pickup=('signs',label((1484,1440,2045,1591))),
  shelves=('signs',sum([box((-2.44,-.43,z),(-.06,-.05,z+.014),oth=CRM) for z in (.352,.652)],[])+box((-2.44,-.46,.046),(-.06,-.04,.054),oth=CRM)),
- worktop=('wood',wood(5.0,-.255,.235,1.055,1.112)))
+ worktop=('wood',wood(5.0,-.262,.235,1.055,1.112)+wood(5.0,-.262,-.244,.905,1.056)),
+ front_board=('signs',box((0,-.232,.10),(5.0,-.05,.90),oth=(905,1030,1050,1400))))
 def arrays(q):
     P=[];U=[];N=[];T=[];I=[]
     for p,(a,b,c,d) in q:
@@ -53,6 +54,6 @@ def build(name):
     for k,i in zip('XYZ',range(3)): h['quantizationOffset'][k]=float(O[i]); h['quantizationScale'][k]=float(S[i]); r['boundingBox']['Min'][k]=float(lo[i]); r['boundingBox']['Max'][k]=float(hi[i])
     c=h['renderChunkInfos'][0]; c['chunkVertices']['byteOffsets']['Elements']=off+[0]; c['numIndices']=I.size; c['numVertices']=n
     r['appearances']=r['appearances'][:1]; r['appearances'][0]['Data']['chunkMaterials']=[cn('brew')]; r['materialEntries']=r['materialEntries'][:1]; r['materialEntries'][0]['name']=cn('brew')
-    lit={'menu':0,'label_order':0,'label_pickup':0}.get(name)
+    lit={'menu':0,'label_order':0,'label_pickup':0,'front_board':0,'front_logo':0,'end_panel':0}.get(name)
     r['localMaterialBuffer']['materials']=[signmat('brew\\counter\\wood_d.xbm',.45) if kind=='wood' else signmat('brew\\counter\\signs_d.xbm',.6,lit)]
     return D

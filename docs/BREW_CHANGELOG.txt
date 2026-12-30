@@ -1,5 +1,11 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.2.1 - Everybody in their places.
+- Staff and customers stay where they belong. Before, they drifted away from their chairs, floated, or ended up on or through the counter.
+- The menu board now shows on the wall behind the counter. Before, it was hidden inside the brickwork.
+- The counter front is bright BREW orange, with a solid wooden edge to the worktop and clear BREW names.
+- More light in front of the counter.
+
 1.2.0 - Order at the counter.
 - Buy food and drink from the staff: stand at the till and choose "Order food and drink". All six BREW items are on sale.
 - The indoor chairs now face their tables, and the six free ones have more room, so you can sit in them properly.

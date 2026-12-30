@@ -43,6 +43,9 @@ public class BrewPerson extends IScriptable {
   public let setUp: Bool;
   public let started: Bool;
   public let missed: Bool;
+  public let moves: Int32;   // how often they were moved before this start
+  public let offTime: Float; // how long they have been out of place
+  public let fixes: Int32;
 }
 
 public class BrewPeopleSystem extends ScriptableSystem {
@@ -62,8 +65,8 @@ public class BrewPeopleSystem extends ScriptableSystem {
   // The first person on the list is the one who serves at the till.
   private func FillList() -> Void {
     ArrayClear(this.m_people);
-    this.Add(t"Character.BREW_Server", n"brew_server", r"brew\\npc\\ws_glass.ent", -557.723, 937.975, 145.0); // server
-    this.Add(t"Character.BREW_Barista", n"brew_barista", r"brew\\npc\\ws_rag.ent", -556.290, 936.884, 145.0); // barista
+    this.Add(t"Character.BREW_Server", n"brew_server", r"brew\\npc\\ws_glass.ent", -557.831, 938.258, 145.0); // server
+    this.Add(t"Character.BREW_Barista", n"brew_barista", r"brew\\npc\\ws_rag.ent", -556.278, 936.901, 145.0); // barista
     this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__wat_kab_clothingshop_01", r"brew\\npc\\ws_wait.ent", -560.516, 937.735, -35.0); // browse
     this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__cct_cpz_food_01", r"brew\\npc\\ws_phone_stand.ent", -555.915, 934.631, -35.0); // pickup
     this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__mq023__street_vendor_karim", r"brew\\npc\\ws_burger.ent", -565.432, 930.723, 145.0); // eat
@@ -188,6 +191,9 @@ public class BrewPeopleSystem extends ScriptableSystem {
       p.setUp = false;
       p.started = false;
       p.missed = false;
+      p.moves = 0;
+      p.offTime = 0.0;
+      p.fixes = 0;
       return;
     };
     p.here += 0.50;
@@ -203,11 +209,25 @@ public class BrewPeopleSystem extends ScriptableSystem {
       return;
     };
     let workspots = GameInstance.GetWorkspotSystem(gi);
+    let offset = Vector4.Distance(puppet.GetWorldPosition(), p.pos);
     if workspots.IsActorInWorkspot(puppet) {
       p.tries = 0;
       p.missed = false;
+      p.wait = 0.0;
+      // Somebody who is out of place is taken out of the animation, then put back below.
+      if offset > 0.40 && p.fixes < 10 {
+        p.offTime += 0.50;
+        if p.offTime >= 2.0 {
+          p.offTime = 0.0;
+          p.fixes += 1;
+          workspots.SendFastExitSignal(puppet, new Vector3(0.0, 0.0, 0.0), false, false, true);
+        };
+      } else {
+        p.offTime = 0.0;
+      };
       return;
     };
+    p.offTime = 0.0;
     p.wait -= 0.50;
     if p.wait > 0.0 {
       return;
@@ -217,12 +237,16 @@ public class BrewPeopleSystem extends ScriptableSystem {
       p.missed = true;
       return;
     };
-    if Vector4.Distance(puppet.GetWorldPosition(), p.pos) > 0.35 {
+    // Moving somebody takes effect a moment later, so the animation waits for the next check.
+    if offset > 0.10 && p.moves < 3 {
       let angles: EulerAngles;
       angles.Yaw = p.yaw;
+      p.moves += 1;
       GameInstance.GetTeleportationFacility(gi).Teleport(puppet, p.pos, angles);
+      return;
     };
     workspots.PlayInDeviceSimple(spot, puppet, false, n"workspot", n"", n"", 0.0, WorkspotSlidingBehaviour.PlayAtResourcePosition);
+    p.moves = 0;
     p.started = true;
     p.missed = false;
     p.tries += 1;
