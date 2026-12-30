@@ -46,13 +46,13 @@ for a,bb in bins: put(BIN,a,bb,0,145 if a>15 else 55)
 # tables: (a,b,[angles of the chairs seen from the table, room degrees])
 TB='brew\\furniture\\bar_table_a.mesh'; CH='brew\\furniture\\bar_lounge_chair_a.mesh'; TS=.93; CS=.95; CD=.86
 tables=[('T1',6.9,9.9,(0,180)),('T2',3.0,10.2,(60,200,300)),('T3',6.4,6.0,(90,210,330)),('T4',2.6,6.0,(0,180))]
-chairs={}
+chairs={}; TAKEN={'T1_1','T1_2','T3_2','T2_1'}; CDV=1.15   # free chairs stand as far from the table as the patio ones, so V has room
 for n,a,bb,an in tables:
     put(TB,a,bb,0,55,TS,name='Inside_Table_'+n)
     for k,g in enumerate(an):
-        r=math.radians(g); ca,cb=a+CD*math.cos(r),bb+CD*math.sin(r); da,db=-math.cos(r),-math.sin(r)
+        r=math.radians(g); cd=CD if f'{n}_{k+1}' in TAKEN else CDV; ca,cb=a+cd*math.cos(r),bb+cd*math.sin(r); da,db=-math.cos(r),-math.sin(r)
         wx,wy=da*u[0]+db*v[0],da*u[1]+db*v[1]; f=math.degrees(math.atan2(-wx,wy))  # yaw the sitter looks along
-        chairs[f'{n}_{k+1}']=(ca,cb,f); put(CH,ca,cb,0,f-90,CS,name=f'Inside_Chair_{n}_{k+1}')
+        chairs[f'{n}_{k+1}']=(ca,cb,f); put(CH,ca,cb,0,f+90,CS,name=f'Inside_Chair_{n}_{k+1}')
 def ahead(c,d): # point d in front of a chair centre
     ca,cb,f=c; w=(-math.sin(math.radians(f)),math.cos(math.radians(f))); x,y,z=world(ca,cb); x+=w[0]*d; y+=w[1]*d; return x,y
 def ab(x,y): 
@@ -63,7 +63,7 @@ def onTable(m,ch,d,side,yaw=0):
 # guests: workspot, position, yaw
 def seat(ch,d=.08): x,y=ahead(chairs[ch],d); a,b=ab(x,y); return a,b,chairs[ch][2]
 NP=[('barista','rag',17.98,5.95,145.,'f','stand_bar_lean0__rh_on_rag__01'),('server','glass',18.05,7.75,145.,'m','stand__lh_glass_rh_rag__01'),
- ('queue','wait',16.35,7.8,-35.,'m',None),('pickup','phone_stand',16.35,4.35,-35.,'f','stand__2h_phone__03'),
+ ('browse','wait',16.25,9.9,-35.,'m',None),('pickup','phone_stand',16.35,4.35,-35.,'f','stand__2h_phone__03'),
  ('eat',"burger",*seat('T1_1'),'m',None),('chat','lean',*seat('T1_2'),'f',None),('phone','phone_sit',*seat('T3_2'),'f','sit_chair_lean180__2h_phone__01'),('tablet','tablet',*seat('T2_1'),'f','sit_chair_lean180__read_tablet__01')]
 onTable('coffee','T1_1',.62,.25); onTable('coffee','T1_2',.55,-.24); onTable('pastry','T1_2',.60,.12,30); onTable('tea','T3_2',.55,.22); onTable('coffee','T2_1',.58,-.2); onTable('sandwich','T2_1',.62,.1,70)
 # colliders: centre a,b, half sizes along a,b, half height

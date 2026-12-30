@@ -112,3 +112,45 @@ Character.BREW_Guest_Man:
   sensePreset: Senses.Relaxed
   threatTrackingPreset: TargetTracking.DefaultPreset
   uiNameplate: UINameplate.QuestSettings
+
+# The shop at the counter (opened by brew_people.reds)
+Vendors.BREW_Counter:
+  $base: Vendors.BurritoXXLVendor
+  localizedName: BREW
+  itemStock:
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Coffee
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Tea
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Water
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Sandwich
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_Pastry
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock
+    - $type: VendorItem
+      generationPrereqs: []
+      item: Items.BREW_NoodlePot
+      quantity:
+        - Vendors.Always_Present
+        - BREW.VendingStock

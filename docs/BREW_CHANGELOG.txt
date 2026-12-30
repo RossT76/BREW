@@ -1,5 +1,10 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.2.0 - Order at the counter.
+- Buy food and drink from the staff: stand at the till and choose "Order food and drink". All six BREW items are on sale.
+- The indoor chairs now face their tables, and the six free ones have more room, so you can sit in them properly.
+- The staff and customers now run in a way that doesn't keep hold of them after you load another save. The robots also let go sooner, which may stop a rare crash after loading a second save.
+
 1.1.0 - The food counter opens.
 - New food counter on the left as you walk in: wooden worktop, till, food display, sink, coffee machines, a menu board and a pick up area.
 - The people have arrived: two members of staff in BREW aprons, and six customers ordering, waiting, eating and relaxing.

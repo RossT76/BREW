@@ -400,6 +400,12 @@ registerForEvent("onInit", function()
     Observe("PlayerPuppet", "OnDetach", function()
         despawnAll()
         pendingSpawn = false
+        -- Let go of every robot and turret now, before the next save loads. Leftover references that
+        -- were cleaned up later, during play, are thought to have crashed the game.
+        pcall(function()
+            collectgarbage("collect")
+            collectgarbage("collect")
+        end)
     end)
 
     -- Trigger ceiling turrets to lower (without firing) whenever either BREW robot is attacked
