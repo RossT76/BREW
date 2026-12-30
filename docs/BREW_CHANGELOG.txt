@@ -1,5 +1,8 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.0.9 - Robot walk fix.
+- The BREW robots now walk normally. Before, their stiff walk looked like a limp.
+
 1.0.8 - The robots get to work.
 - The BREW robots now walk around the cafe instead of standing still.
 - They wear the BREW name on the chest, and the name and coffee cup on the back.
