@@ -23,15 +23,40 @@ OWN=dict(
  shelves=('signs',sum([box((-2.44,-.43,z),(-.06,-.05,z+.014),oth=CRM) for z in (.352,.652)],[])+box((-2.44,-.46,.046),(-.06,-.04,.054),oth=CRM)),
  worktop=('wood',wood(5.0,-.262,.235,1.055,1.112)+wood(5.0,-.262,-.244,.905,1.056)),
  front_board=('signs',box((0,-.232,.10),(5.0,-.05,.90),oth=(905,1030,1050,1400))))
+def booth_top():
+    import sys; sys.path.insert(0,'/tmp/k'); from lib import load
+    P=np.concatenate([c[0] for c in load('bar_table_f',None,'/tmp/bo/j')[0]]); P=P[P[:,2]>.775]; ys=np.concatenate([[-.797],np.linspace(-.78,.78,27),[.797]]); hull=[]
+    from scipy.spatial import ConvexHull
+    h=P[:,:2][ConvexHull(P[:,:2]).vertices]; h=np.vstack([h,h[:1]])
+    def half(y):
+        xs=[a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]) for a,b in zip(h[:-1],h[1:]) if (a[1]-y)*(b[1]-y)<=0 and a[1]!=b[1]]; return max(map(abs,xs)) if xs else 0
+    w=[max(half(float(np.clip(y,h[:,1].min()+1e-4,h[:,1].max()-1e-4)))+.004,.01) for y in ys]; q=[];m=2048;z0,z1=-.03,.022
+    for i in range(len(ys)-1):
+        y0,y1,a,b=ys[i],ys[i+1],w[i],w[i+1]
+        for s in (0,1):   # two halves, so each piece stays close to a rectangle ; grain runs along the table
+            A=[(0,y0),(0,y1),(-b,y1),(-a,y0)] if s else [(a,y0),(b,y1),(0,y1),(0,y0)]
+            A=A[::-1]; q.append((np.array([(x,y,z1) for x,y in A],float),[((y+1)*m,(x+1)*m) for x,y in A]))
+        for s in (0,1):
+            A=[(0,y0),(0,y1),(-b,y1),(-a,y0)] if s else [(a,y0),(b,y1),(0,y1),(0,y0)]; q.append((np.array([(x,y,z0) for x,y in A],float),[((y+1)*m,(x+1)*m) for x,y in A]))
+        for sg in (1,-1):
+            L=np.hypot(y1-y0,b-a); c=[(sg*a,y0,z1),(sg*b,y1,z1),(sg*b,y1,z0),(sg*a,y0,z0)]
+            if sg<0: pass
+            c=c if sg>0 else [c[1],c[0],c[3],c[2]]
+            u=[(y0+1)*m,(y1+1)*m]; u=u if sg>0 else u[::-1]
+            q.append((np.array(c,float),[(u[0],0),(u[1],0),(u[1],(z1-z0)*m),(u[0],(z1-z0)*m)]))
+    for y,a,sg in ((ys[0],w[0],-1),(ys[-1],w[-1],1)):   # the two ends (front seen from -y / +y)
+        x0,x1=(-a,a) if sg<0 else (a,-a); q.append((np.array([(x0,y,z1),(x1,y,z1),(x1,y,z0),(x0,y,z0)],float),[(0,0),(2*a*m,0),(2*a*m,(z1-z0)*m),(0,(z1-z0)*m)]))
+    return q
 def arrays(q):
     P=[];U=[];N=[];T=[];I=[]
-    for p,(a,b,c,d) in q:
-        k=len(P); t=p[1]-p[0]; t/=np.linalg.norm(t); up=p[0]-p[3]; up/=np.linalg.norm(up); n=np.cross(t,up)
-        P+=list(p); U+=[(a/H,1-b/H),(c/H,1-b/H),(c/H,1-d/H),(a/H,1-d/H)]; N+=[n]*4; T+=[t]*4; I+=[(k,k+1,k+2),(k,k+2,k+3)]
+    for p,rr in q:
+        k=len(P); t=p[1]-p[0]; t/=np.linalg.norm(t); up=p[0]-p[3]; up-=t*np.dot(up,t); up/=np.linalg.norm(up); n=np.cross(t,up); a,b,c,d=rr if not isinstance(rr[0],tuple) else (0,)*4
+        P+=list(p); U+=[(a/H,1-b/H),(c/H,1-b/H),(c/H,1-d/H),(a/H,1-d/H)] if not isinstance(rr[0],tuple) else [(x/H,1-y/H) for x,y in rr]; N+=[n]*4; T+=[t]*4; I+=[(k,k+1,k+2),(k,k+2,k+3)]
     P,U,N,T,I=map(np.array,(P,U,N,T,I)); 
     for j,(x,y,z) in enumerate(I):
         if np.dot(np.cross(P[y]-P[x],P[z]-P[x]),N[x])>0: I[j]=(x,z,y)
     return P,U,N,T,I
+OWN['booth_top']=('wood',booth_top())
 def cn(v): return {'$type':'CName','$storage':'string','$value':v}
 def res(p): return {'DepotPath':{'$type':'ResourcePath','$storage':'string','$value':p},'Flags':'Default'}
 def tex(k,p): return {'$type':'rRef:ITexture',k:res(p)}

@@ -15,7 +15,7 @@ def add(ti,name,pos,yaw,scale=1,stream=None):
     n=copy.deepcopy(N[ti]); n['HandleId']=str(nh); nh+=1; d=n['Data']; d['debugName']['$value']='13_Counter / '+name; x=copy.deepcopy(by[ti]); x['NodeIndex']=len(N)
     for k in ('Position','Pivot'): x[k].update(X=pos[0],Y=pos[1],Z=pos[2])
     for k in ('Max','Min'): x['Bounds'][k].update(X=pos[0],Y=pos[1],Z=pos[2])
-    k,w=q(yaw); x['Orientation'].update(i=0,j=0,k=k,r=w); x['Scale'].update(X=scale,Y=scale,Z=scale)
+    k,w=q(yaw); x['Orientation'].update(i=0,j=0,k=k,r=w); sx,sy,sz=scale if isinstance(scale,tuple) else (scale,)*3; x['Scale'].update(X=sx,Y=sy,Z=sz)
     while True:
         s=str(R.getrandbits(64))
         if s not in qs: qs.add(s); break

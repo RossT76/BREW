@@ -72,7 +72,7 @@ public class BrewPeopleSystem extends ScriptableSystem {
     this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__mq023__street_vendor_karim", r"brew\\npc\\ws_burger.ent", -565.432, 930.723, 145.0); // eat
     this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__std_rcr_clothingshop_01", r"brew\\npc\\ws_lean.ent", -566.326, 929.444, -35.0); // chat
     this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__wat_nid_clothingshop_01", r"brew\\npc\\ws_phone_sit.ent", -563.041, 926.655, -5.0); // phone
-    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__cct_cpz_medic_01", r"brew\\npc\\ws_tablet.ent", -568.688, 927.768, -155.0); // tablet
+    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__cct_cpz_medic_01", r"brew\\npc\\ws_tablet.ent", -568.402, 928.177, -155.0); // tablet
   }
 
   private func Add(record: TweakDBID, look: CName, spotFile: ResRef, x: Float, y: Float, yaw: Float) -> Void {

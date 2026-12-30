@@ -1,5 +1,10 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.3.0 - Booths.
+- Four booths along the right-hand wall: high-backed benches in BREW orange leather, and oval tables with the same wood as the counter.
+- One seat you can use on each side of every booth table, so eight more places to sit.
+- A warm light over each booth. Two of the round tables have moved a little to make room.
+
 1.2.2 - The missing pieces.
 - The till has its cash drawer, and its keys now face the staff.
 - The coffee machines have their coffee pots and face the counter.

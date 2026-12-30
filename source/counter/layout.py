@@ -45,7 +45,7 @@ bins=[(17.0,3.0),(17.55,3.0),(9.3,11.9)]
 for a,bb in bins: put(BIN,a,bb,0,145 if a>15 else 55)
 # tables: (a,b,[angles of the chairs seen from the table, room degrees])
 TB='brew\\furniture\\bar_table_a.mesh'; CH='brew\\furniture\\bar_lounge_chair_a.mesh'; TS=.93; CS=.95; CD=.86
-tables=[('T1',6.9,9.9,(0,180)),('T2',3.0,10.2,(60,200,300)),('T3',6.4,6.0,(90,210,330)),('T4',2.6,6.0,(0,180))]
+tables=[('T1',6.9,9.9,(0,180)),('T2',3.5,10.2,(60,200,300)),('T3',6.4,6.0,(90,210,330)),('T4',3.4,6.0,(90,270))]
 chairs={}; TAKEN={'T1_1','T1_2','T3_2','T2_1'}; CDV=1.15   # free chairs stand as far from the table as the patio ones, so V has room
 for n,a,bb,an in tables:
     put(TB,a,bb,0,55,TS,name='Inside_Table_'+n)
@@ -68,4 +68,24 @@ NP=[('barista','rag',18.0,5.95,145.,'f','stand_bar_lean0__rh_on_rag__01'),('serv
 onTable('coffee','T1_1',.62,.25); onTable('coffee','T1_2',.55,-.24); onTable('pastry','T1_2',.60,.12,30); onTable('tea','T3_2',.55,.22); onTable('coffee','T2_1',.58,-.2); onTable('sandwich','T2_1',.62,.1,70)
 # colliders: centre a,b, half sizes along a,b, half height
 BOX=[('Counter_Front',17.37,7.55,.18,3.77,.556),('Counter_Door',18.31,3.97,.70,.24,.55),('Counter_End',18.36,11.27,.66,.05,.53),('Counter_Back',19.22,7.50,.46,3.82,.525)]
-LIGHT=[('Counter_Front_Light_1',15.7,9.6,2.6,200,4.5),('Counter_Front_Light_2',15.7,7.2,2.6,200,4.5),('Counter_Front_Light_3',15.7,4.8,2.6,200,4.5),('Counter_Light_1',17.9,10.0,2.6,260,5.5),('Counter_Light_2',17.9,7.6,2.6,260,5.5),('Counter_Light_3',17.9,5.0,2.6,260,5.5),('Display_Light_1',17.40,10.6,.93,30,1.2),('Display_Light_2',17.40,9.5,.93,30,1.2),('Tables_Light_1',6.9,9.9,2.4,140,5),('Tables_Light_2',3.0,10.2,2.4,140,5),('Tables_Light_3',6.4,6.0,2.4,140,5),('Tables_Light_4',2.6,6.0,2.4,140,5)]
+LIGHT=[('Counter_Front_Light_1',15.7,9.6,2.6,200,4.5),('Counter_Front_Light_2',15.7,7.2,2.6,200,4.5),('Counter_Front_Light_3',15.7,4.8,2.6,200,4.5),('Counter_Light_1',17.9,10.0,2.6,260,5.5),('Counter_Light_2',17.9,7.6,2.6,260,5.5),('Counter_Light_3',17.9,5.0,2.6,260,5.5),('Display_Light_1',17.40,10.6,.93,30,1.2),('Display_Light_2',17.40,9.5,.93,30,1.2),('Tables_Light_1',6.9,9.9,2.4,140,5),('Tables_Light_2',3.5,10.2,2.4,140,5),('Tables_Light_3',6.4,6.0,2.4,140,5),('Tables_Light_4',3.4,6.0,2.4,140,5)]
+
+# booths along the right wall (its visible brick is at a -1.15): single bench, table, back-to-back bench, ... single bench
+BS=.92; BA=-1.14+BS; HD=.66*BS; SD=.76*BS; TW=1.04*BS; GAP=TW+.30; N_BOOTH=4; B0=3.25
+BO='brew\\booth\\'; BOOTH_SEATS={}; BOOTH_BOX=[]
+def bench(kind,b,yaw,name): put(BO+kind+'.mesh',BA,b,0,yaw,BS,name=name)
+b=B0; bench('booth_single',b,55,'Booth_Bench_1'); BOOTH_BOX+=[('Booth_Seat_1',BA,b+SD/2,BS,SD/2,.20),('Booth_Back_1',BA,b+.13,BS,.13,.50)]
+put(C+'front_logo.mesh',BA+BS+.006,b+.40,.24,-35,.5)
+for k in range(1,N_BOOTH+1):
+    f=b+(SD if k==1 else HD); t=f+GAP/2; e=f+GAP
+    put(BO+'booth_table.mesh',-.27,t,0,-35,(.44,.70,BS),name=f'Booth_Table_{k}'); put(BO+'booth_top.mesh',-.27,t,.8*BS,-35,BS,name=f'Booth_Top_{k}')
+    BOOTH_BOX.append((f'Booth_Table_{k}',-.50,t,.52,.24,.37)); LIGHT.append((f'Booth_Light_{k}',.1,t,2.1,150,3.6))
+    if k<N_BOOTH:
+        c=e+HD; bench('booth_double',c,55,f'Booth_Bench_{k+1}'); BOOTH_BOX+=[(f'Booth_Seat_{k+1}',BA,c,BS,HD,.20),(f'Booth_Back_{k+1}',BA,c,BS,.17,.50)]; n=c
+    else:
+        n=e+SD; bench('booth_single',n,-125,f'Booth_Bench_{k+1}'); BOOTH_BOX+=[(f'Booth_Seat_{k+1}',BA,n-SD/2,BS,SD/2,.20),(f'Booth_Back_{k+1}',BA,n-.13,BS,.13,.50)]
+    put(C+'front_logo.mesh',BA+BS+.006,n if k<N_BOOTH else n-.40,.24,-35,.5)
+    # one easy-to-reach seat at the open end of each bench ; V's place is .14 m behind the bench's front edge
+    BOOTH_SEATS[f'B{k}_1']=(.25,f-.14,55.); BOOTH_SEATS[f'B{k}_2']=(.25,e+.14,-125.)
+    b=n
+B_END=b; BOX+=BOOTH_BOX

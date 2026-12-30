@@ -40,3 +40,32 @@ if __name__=='__main__':
             for c in A['Data']['chunkMaterials']:
                 if 'stickers' in c['$value']: c['$value']='xx_glass'
         print(dst,used,'changed',log); save(f'brew\\counter\\{dst}.mesh',D)
+
+    # ---- booths
+    MT='brew\\furniture\\materials\\'
+    D=json.load(open('/tmp/bo/bt/leather_standard_clean_01_30.mltemplate.json')); L_=D['Data']['RootChunk']['overrides']['colorScale']
+    src=[o for o in json.load(open('/tmp/bo/bt/enameled_metal_clean_01_30.mltemplate.json'))['Data']['RootChunk']['overrides']['colorScale'] if o['n']['$value']=='brew_orange'][0]; L_.append(copy.deepcopy(src)); save(MT+'leather_booth.mltemplate',D)
+    D=json.load(open('/tmp/bo/t/j/ml_diner_sofa_01_c.mlsetup.json'))
+    for l in D['Data']['RootChunk']['layers']:
+        m=l['material']['DepotPath']['$value'].split('\\')[-1].split('.')[0]
+        if m.startswith('leather'): l['material']['DepotPath']['$value']=MT+'leather_booth.mltemplate'; l['colorScale']=cn('brew_orange')
+        elif m.startswith('plastic_scraped'): l['material']['DepotPath']['$value']=MT+'plastic_scraped_01_300.mltemplate'; l['colorScale']=cn('brew_brown')
+        elif m.startswith('dirt') or 'rusty' in m: l['opacity']=.3
+    save('brew\\booth\\ml_booth.mlsetup',D)
+    tb=json.load(open('/tmp/n/ij/bar_table_a.mesh.json'))['Data']['RootChunk']; tm={e['name']['$value']:tb['localMaterialBuffer']['materials'][e['index']] for e in tb['materialEntries'] if e['isLocalInstance']}
+    for src_,dst in (('diner_sofa_01_a','booth_double'),('diner_sofa_01_c','booth_single'),('bar_table_f','booth_table')):
+        D=json.load(open(f'/tmp/bo/j/{src_}.mesh.json')); r=D['Data']['RootChunk']; A=[a for a in r['appearances'] if a['Data']['name']['$value']=='default'][0]; r['appearances']=[A]; used={c['$value'] for c in A['Data']['chunkMaterials']}; lb=r['localMaterialBuffer']; ms=lb.get('materials') if lb.get('materials') else None; log=[]
+        for e in r['materialEntries']:
+            n=e['name']['$value']
+            if n not in used: continue
+            assert e['isLocalInstance'],n
+            get=lambda:ms[e['index']] if ms else r['preloadLocalMaterialInstances'][e['index']]['Data']
+            if n=='VFX': 
+                if ms: ms[e['index']]=copy.deepcopy(tm['VFX'])
+                else: r['preloadLocalMaterialInstances'][e['index']]['Data']=copy.deepcopy(tm['VFX'])
+                log.append(n)
+            else:
+                for x in get()['values']:
+                    if 'MultilayerSetup' in x: x['MultilayerSetup']=res('brew\\furniture\\ml_bar_table.mlsetup' if dst=='booth_table' else 'brew\\booth\\ml_booth.mlsetup'); log.append(n)
+        assert set(log)==used,(used,log); print(dst,log); save(f'brew\\booth\\{dst}.mesh',D)
+    save('brew\\booth\\booth_top.mesh',build('booth_top'))
