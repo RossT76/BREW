@@ -1,0 +1,14 @@
+# BREW - Japantown Cafe: Custom BREW Orange Communication Robot
+# Standalone entity clone (brew\robots\brew_robot.ent) so vanilla robots elsewhere in Night City are unaffected.
+# The base record (android_guards) carries a pistol and a backup handgun, so both weapon groups are replaced with an empty one.
+
+Character.BREW_Robot_NoWeapons:
+  $type: gamedataNPCEquipmentGroup_Record
+  equipmentItems: []
+
+Character.BREW_Robot:
+  $base: Character.android_guards
+  entityTemplatePath: brew\robots\brew_robot.ent
+  primaryEquipment: Character.BREW_Robot_NoWeapons
+  secondaryEquipment: Character.BREW_Robot_NoWeapons
+  reactionPreset: ReactionPresets.NoReaction

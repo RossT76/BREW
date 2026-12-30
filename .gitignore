@@ -4,6 +4,13 @@ _ref/
 _claude_temp/
 recolour/extracted/
 custom_assets/src/
+custom_assets/door_ent/
+custom_assets/raw_*/
+custom_assets/verify_mesh/
+custom_assets/archive_root/
+custom_assets/FleshAndChrome_Props/
+recolour/preview/
+brown_brew/
 
 # Release archives & backups
 *.zip

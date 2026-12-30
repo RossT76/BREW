@@ -1,5 +1,20 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.0.8 - The robots get to work.
+- The BREW robots now walk around the cafe instead of standing still.
+- They wear the BREW name on the chest, and the name and coffee cup on the back.
+- When the ceiling turrets come down, they turn to face you. They still never fire.
+- Sign over the door: removed the faint thin lines around the glow.
+
+1.0.7 - Robot and turret fix.
+- The two BREW robots no longer carry guns, and they stay calm if they are hit.
+- The four ceiling turrets now lower when a BREW robot is attacked. Before, the attack was never detected. They still never fire, and they retract after 20 seconds of calm.
+
+1.0.6 - BREW robots and retractable ceiling turrets inside the cafe.
+- Added two custom BREW orange communication robots inside the cafe (one greeting near the entrance, one by the self-service vending machines).
+- Added four custom BREW orange retractable ceiling turrets in the four corners of the cafe. They stay hidden in the ceiling by default, lower as a non-firing security warning if either BREW robot is attacked, and retract again after 20 seconds of calm.
+- Uses standalone custom entities and BREW orange/coffee-brown materials (`BREW_JapantownCafe_Robots.archive`), so vanilla robots and turrets elsewhere in Night City are not affected.
+
 1.0.5 - Self service menu fix.
 - Each vending machine now offers all three of its items, not just one.
 - The buttons show BREW pictures, sized to fit the machine.
