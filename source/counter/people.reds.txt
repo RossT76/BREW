@@ -68,12 +68,12 @@ public class BrewPeopleSystem extends ScriptableSystem {
 //ROWS//
   }
 
-  private func Add(record: TweakDBID, look: CName, spotFile: ResRef, x: Float, y: Float, yaw: Float) -> Void {
+  private func Add(record: TweakDBID, look: CName, spotFile: ResRef, x: Float, y: Float, z: Float, yaw: Float) -> Void {
     let p = new BrewPerson();
     p.record = record;
     p.look = look;
     p.spotFile = spotFile;
-    p.pos = new Vector4(x, y, 19.96, 1.0);
+    p.pos = new Vector4(x, y, z, 1.0);
     p.yaw = yaw;
     ArrayPush(this.m_people, p);
   }

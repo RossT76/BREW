@@ -65,22 +65,22 @@ public class BrewPeopleSystem extends ScriptableSystem {
   // The first person on the list is the one who serves at the till.
   private func FillList() -> Void {
     ArrayClear(this.m_people);
-    this.Add(t"Character.BREW_Server", n"brew_server", r"brew\\npc\\ws_glass.ent", -557.831, 938.258, 145.0); // server
-    this.Add(t"Character.BREW_Barista", n"brew_barista", r"brew\\npc\\ws_rag.ent", -556.278, 936.901, 145.0); // barista
-    this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__wat_kab_clothingshop_01", r"brew\\npc\\ws_wait.ent", -560.516, 937.735, -35.0); // browse
-    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__cct_cpz_food_01", r"brew\\npc\\ws_phone_stand.ent", -555.915, 934.631, -35.0); // pickup
-    this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__mq023__street_vendor_karim", r"brew\\npc\\ws_burger.ent", -565.432, 930.723, 145.0); // eat
-    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__std_rcr_clothingshop_01", r"brew\\npc\\ws_lean.ent", -566.326, 929.444, -35.0); // chat
-    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__wat_nid_clothingshop_01", r"brew\\npc\\ws_phone_sit.ent", -563.041, 926.655, -5.0); // phone
-    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__cct_cpz_medic_01", r"brew\\npc\\ws_tablet.ent", -568.402, 928.177, -155.0); // tablet
+    this.Add(t"Character.BREW_Server", n"brew_server", r"brew\\npc\\ws_glass.ent", -557.831, 938.258, 19.995, 145.0); // server
+    this.Add(t"Character.BREW_Barista", n"brew_barista", r"brew\\npc\\ws_rag.ent", -556.301, 936.868, 19.995, 145.0); // barista
+    this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__wat_kab_clothingshop_01", r"brew\\npc\\ws_wait.ent", -560.516, 937.735, 19.960, -35.0); // browse
+    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__cct_cpz_food_01", r"brew\\npc\\ws_phone_stand.ent", -555.915, 934.631, 19.960, -35.0); // pickup
+    this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__mq023__street_vendor_karim", r"brew\\npc\\ws_burger.ent", -565.432, 930.723, 19.960, 145.0); // eat
+    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__std_rcr_clothingshop_01", r"brew\\npc\\ws_lean.ent", -566.326, 929.444, 19.960, -35.0); // chat
+    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__wat_nid_clothingshop_01", r"brew\\npc\\ws_phone_sit.ent", -563.041, 926.655, 19.960, -5.0); // phone
+    this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__cct_cpz_medic_01", r"brew\\npc\\ws_tablet.ent", -568.402, 928.177, 19.960, -155.0); // tablet
   }
 
-  private func Add(record: TweakDBID, look: CName, spotFile: ResRef, x: Float, y: Float, yaw: Float) -> Void {
+  private func Add(record: TweakDBID, look: CName, spotFile: ResRef, x: Float, y: Float, z: Float, yaw: Float) -> Void {
     let p = new BrewPerson();
     p.record = record;
     p.look = look;
     p.spotFile = spotFile;
-    p.pos = new Vector4(x, y, 19.96, 1.0);
+    p.pos = new Vector4(x, y, z, 1.0);
     p.yaw = yaw;
     ArrayPush(this.m_people, p);
   }

@@ -5,7 +5,7 @@ NP=sorted(Y.NP,key=lambda n:n[0]!='server')   # the server comes first: he runs 
 rows=[]
 for n,ws,a,b,yaw,sx,_ in NP:
     rec={'barista':'BREW_Barista','server':'BREW_Server'}.get(n) or ('BREW_Guest_Woman' if sx=='f' else 'BREW_Guest_Man'); x,y,z=Y.world(a,b)
-    rows.append(f'    this.Add(t"Character.{rec}", n"{A.get(n) or "brew_"+n}", r"brew\\\\npc\\\\ws_{ws}.ent", {x:.3f}, {y:.3f}, {(yaw+180)%360-180:.1f}); // {n}')
+    rows.append(f'    this.Add(t"Character.{rec}", n"{A.get(n) or "brew_"+n}", r"brew\\\\npc\\\\ws_{ws}.ent", {x:.3f}, {y:.3f}, {19.96+(Y.STAFF_Z if n in('barista','server') else 0):.3f}, {(yaw+180)%360-180:.1f}); // {n}')
 fx,fy,_=Y.world(17.35,8.0)
 s=open('/tmp/c/people.reds').read().replace('//ROWS//','\n'.join(rows)).replace('@FX@',f'{fx:.3f}').replace('@FY@',f'{fy:.3f}')
 open(R+'r6/scripts/BREW_JapantownCafe/brew_people.reds','w',newline='\n').write(s)

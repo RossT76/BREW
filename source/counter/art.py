@@ -37,6 +37,7 @@ for y,t in ((1430,'ORDER HERE'),(1600,'PICK UP')):
     pass
 def lab(x0,y0,t): d.rectangle((x0,y0,x0+560,y0+150),fill=OR); d.rectangle((x0+10,y0+10,x0+550,y0+140),fill=CR); tc(d,x0+280,y0+75,t,F(70),BR)
 lab(920,1440,'ORDER HERE'); lab(1484,1440,'PICK UP')
+d.rectangle((1500,1700,1900,2000),fill=OR)   # plain orange, for the counter front
 A.save('signs.png')
 # light wood worktop, 1 m tile
 rng=np.random.default_rng(4); n=512; y,x=np.mgrid[0:n,0:n]/n

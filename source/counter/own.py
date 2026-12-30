@@ -22,7 +22,7 @@ OWN=dict(
  label_order=('signs',label((920,1440,1481,1591))), label_pickup=('signs',label((1484,1440,2045,1591))),
  shelves=('signs',sum([box((-2.44,-.43,z),(-.06,-.05,z+.014),oth=CRM) for z in (.352,.652)],[])+box((-2.44,-.46,.046),(-.06,-.04,.054),oth=CRM)),
  worktop=('wood',wood(5.0,-.262,.235,1.055,1.112)+wood(5.0,-.262,-.244,.905,1.056)),
- front_board=('signs',box((0,-.232,.10),(5.0,-.05,.90),oth=(905,1030,1050,1400))))
+ front_board=('signs',box((0,-.232,.10),(5.0,-.05,.90),oth=(1520,1720,1880,1980))))
 def booth_top():
     import sys; sys.path.insert(0,'/tmp/k'); from lib import load
     P=np.concatenate([c[0] for c in load('bar_table_f',None,'/tmp/bo/j')[0]]); P=P[P[:,2]>.775]; ys=np.concatenate([[-.797],np.linspace(-.78,.78,27),[.797]]); hull=[]
@@ -56,6 +56,7 @@ def arrays(q):
     for j,(x,y,z) in enumerate(I):
         if np.dot(np.cross(P[y]-P[x],P[z]-P[x]),N[x])>0: I[j]=(x,z,y)
     return P,U,N,T,I
+OWN['duckboard']=('wood',sum([[(P+np.array([0,.146*k,0]),r) for P,r in wood(6.8,0,.128,.010,.035)] for k in range(6)],[])+sum([[(P+np.array([x,0,0]),r) for P,r in wood(.08,0,.858,0,.010)] for x in (.1,1.7,3.36,5.0,6.62)],[]))
 OWN['booth_top']=('wood',booth_top())
 def cn(v): return {'$type':'CName','$storage':'string','$value':v}
 def res(p): return {'DepotPath':{'$type':'ResourcePath','$storage':'string','$value':p},'Flags':'Default'}

@@ -6,7 +6,7 @@ def flat(n,c,e=0,rough=.5):
     m=bpy.data.materials.new(n); m.use_nodes=True; p=m.node_tree.nodes['Principled BSDF']; p.inputs['Base Color'].default_value=(*c,1); p.inputs['Roughness'].default_value=rough; M[n]=m; return m
 def img(n,f,e=0):
     if n in M: return M[n]
-    m=flat(n,(1,1,1)); t=m.node_tree; i=t.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(f); p=t.nodes['Principled BSDF']; t.links.new(i.outputs[0],p.inputs['Base Color'])
+    m=flat(n,(1,1,1)); t=m.node_tree; i=t.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(f); p=t.nodes['Principled BSDF']; t.links.new(i.outputs[0],p.inputs['Base Color']); i.image.alpha_mode='CHANNEL_PACKED'; t.links.new(i.outputs[1],p.inputs['Alpha'])
     if e: t.links.new(i.outputs[0],p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value=e
     return m
 BRW=(.0231,.0086,.0052);ORG=(.5776,.0844,.0048)
@@ -34,7 +34,7 @@ for e in Y.L:
     # room frame: a->x, b->y : world yaw 145 (faces -a) ; room yaw = yaw - (-35) - 90 mirrored? handled by using world coords
     loc=Y.world(e['a'],e['b'],e['z']); loc=(loc[0]-Y.O[0],loc[1]-Y.O[1],e['z'])
     if n in own.OWN:
-        k,q=own.OWN[n]; P,U,N,T,I=own.arrays(q); obj(P,I,img('signs','/tmp/c/signs.png',.35) if k=='signs' else img('wood','/tmp/c/wood.png'),loc,e['yaw'],e['s'],U); continue
+        k,q=own.OWN[n]; P,U,N,T,I=own.arrays(q); obj(P,I,img('signs','/tmp/c/signs_rgba.png',.35) if k=='signs' else img('wood','/tmp/c/wood.png'),loc,e['yaw'],e['s'],U); continue
     if 'items\\models' in e['m']:
         import json
         D=json.load(open(f'/tmp/n/ij/{n}.mesh.json'))['Data']['RootChunk']; 
@@ -60,7 +60,7 @@ for f in glob.glob('/tmp/n/an/j/*.json'):
 for who,ws,a,b,yaw,sx,an in Y.NP:
     fem=sx=='f'; an=an or SUB[ws]; 
     if (an,fem) not in files: fem=not fem
-    B,par,Pp=fkpose.pose(files[(an,fem)],an,.5,fem); w=Y.world(a,b); base=Vector((w[0]-Y.O[0],w[1]-Y.O[1],0)); r=math.radians(yaw); R=lambda p:Vector((p[0]*math.cos(r)-p[1]*math.sin(r),p[0]*math.sin(r)+p[1]*math.cos(r),p[2]))+base
+    B,par,Pp=fkpose.pose(files[(an,fem)],an,.5,fem); w=Y.world(a,b); base=Vector((w[0]-Y.O[0],w[1]-Y.O[1],Y.STAFF_Z if who in('barista','server') else 0)); r=math.radians(yaw); R=lambda p:Vector((p[0]*math.cos(r)-p[1]*math.sin(r),p[0]*math.sin(r)+p[1]*math.cos(r),p[2]))+base
     keep=[i for i,n in enumerate(B) if n in('Hips','Spine','Spine1','Spine2','Spine3','Neck','Neck1','Head','LeftShoulder','LeftArm','LeftForeArm','LeftHand','RightShoulder','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','LeftToeBase','RightUpLeg','RightLeg','RightFoot','RightToeBase')]
     m=flat('ppl'+sx,(.1,.3,.7) if sx=='m' else (.7,.1,.35))
     for i in keep:
@@ -74,5 +74,5 @@ for n,a,b,z,i,rad in Y.LIGHT:
     w=Y.world(a,b,0); l=bpy.data.lights.new(n,'POINT'); l.energy=i*.22; l.color=(1,.8,.55); l.shadow_soft_size=.1; o=bpy.data.objects.new(n,l); o.location=(w[0]-Y.O[0],w[1]-Y.O[1],z); bpy.context.collection.objects.link(o)
 def view(a,b,z,ta,tb,tz,out,lens=24):
     p=Y.world(a,b); t=Y.world(ta,tb); cam((p[0]-Y.O[0],p[1]-Y.O[1],z),(t[0]-Y.O[0],t[1]-Y.O[1],tz),lens=lens,res=(1300,760)); bpy.context.scene.render.filepath=out; bpy.ops.render.render(write_still=True)
-V=dict(seat=(.25,3.9,1.15,.1,5.3,.75),booth=(4.6,4.2,1.9,-.6,8.4,.6),over=(8.6,8,4.2,1.2,8.2,.3),door=(11.8,13.6,1.75,17.6,6.6,1.0),front=(12.6,7.4,1.7,19,7.4,1.1),tables=(12.5,9,2.6,4,8,.5),top=(15.6,7.5,5.4,18.4,7.4,.6),staff=(18.7,3.0,2.1,18.2,8,.9))
+V=dict(back2=(18.65,4.6,1.7,17.7,6.3,.95),back=(18.55,3.9,1.75,17.6,7.0,.9),pick=(14.6,3.4,1.75,17.9,5.0,.8),seat=(.25,3.9,1.15,.1,5.3,.75),booth=(4.6,4.2,1.9,-.6,8.4,.6),over=(8.6,8,4.2,1.2,8.2,.3),door=(11.8,13.6,1.75,17.6,6.6,1.0),front=(12.6,7.4,1.7,19,7.4,1.1),tables=(12.5,9,2.6,4,8,.5),top=(15.6,7.5,5.4,18.4,7.4,.6),staff=(18.7,3.0,2.1,18.2,8,.9))
 for k in sys.argv[1:] or V: view(*V[k],f'/tmp/c/p_{k}.png')
