@@ -5,7 +5,7 @@ NAME
 BREW - Japantown Cafe
 
 VERSION
-1.0.9
+1.0.10
 
 CATEGORY
 Locations (or the closest match offered)
@@ -106,9 +106,11 @@ Changing or reusing your files: ask permission first.
 Selling or paywalling: not allowed. CD PROJEKT RED forbids this.
 
 FILE TO UPLOAD
-RT-BREW_JapantownCafe-1.0.9.zip, as the Main File, version 1.0.9
+RT-BREW_JapantownCafe-1.0.10.zip, as the Main File, version 1.0.10
 
 CHANGELOG
+1.0.10 - Injured robots limp again.
+- The game's own injured-leg walks are back on the BREW robots. Their normal walk from 1.0.9 stays.
 1.0.9 - Robot walk fix.
 - The BREW robots now walk normally. Before, their stiff walk looked like a limp.
 1.0.8 - The robots get to work.

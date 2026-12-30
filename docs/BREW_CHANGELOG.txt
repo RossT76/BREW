@@ -1,5 +1,8 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.0.10 - Injured robots limp again.
+- The game's own injured-leg walks are back on the BREW robots. Their normal walk from 1.0.9 stays.
+
 1.0.9 - Robot walk fix.
 - The BREW robots now walk normally. Before, their stiff walk looked like a limp.
 
