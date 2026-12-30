@@ -5,7 +5,7 @@ NAME
 BREW - Japantown Cafe
 
 VERSION
-1.0.10
+1.1.0
 
 CATEGORY
 Locations (or the closest match offered)
@@ -23,11 +23,11 @@ Something's brewing in Japantown.
 
 BREW replaces a boarded-up building in Japantown, Westbrook, with a new coffee shop front. The windows are papered up, the posters say "Opening Soon", and the tables are already out.
 
-Walk inside to the self service corner: vending machines sell BREW's own drinks and food, and two BREW robots look after the place. Leave them alone: hit one and four ceiling turrets come down and watch you. They're only a warning and don't fire. The rest of the room is still being fitted out for a future update.
+Walk inside and the food counter is on your left, with a menu board, a full food display, a pick up area and staff in BREW aprons. Customers are already at the tables, and there are free chairs for you. The staff are there for atmosphere: to buy something, use the self service machines at the back, which sell BREW's own drinks and food. Two BREW robots look after the place. Leave them alone: hit one and four ceiling turrets come down and watch you. They're only a warning and don't fire.
 
 Light on memory: the cafe isn't kept loaded all the time. The game loads it as you get near and unloads it again when you leave, just like the rest of Night City. Only a few tiny pieces stay active, such as the fast travel point and map marker.
 
-Known issue: a faint dark patch can show on one wall of the empty room.
+Known issue: a faint dark patch can show on one wall inside.
 
 Compatibility: it may clash with other mods that change the same building or the pavement in front of it.
 
@@ -51,6 +51,9 @@ To uninstall, remove it in Vortex, or delete these from your Cyberpunk 2077 fold
 - r6\tweaks\zz_BREW_Items.yaml
 - archive\pc\mod\BREW_JapantownCafe_Robots.archive
 - r6\tweaks\zz_BREW_Robots.yaml
+- archive\pc\mod\BREW_JapantownCafe_Staff.archive
+- r6\tweaks\zz_BREW_Staff.yaml
+- bin\x64\plugins\cyber_engine_tweaks\mods\BrewStaff (whole folder)
 - bin\x64\plugins\cyber_engine_tweaks\mods\BrewRobots (whole folder)
 - r6\scripts\BREW_JapantownCafe
 - bin\x64\plugins\cyber_engine_tweaks\mods\BrewBarMarker (whole folder)
@@ -60,6 +63,9 @@ To uninstall, remove it in Vortex, or delete these from your Cyberpunk 2077 fold
 
 - A glass shop front with a backlit BREW sign and a glowing coffee cup
 - Outdoor tables, chairs and BREW umbrellas in the brand colours, with 12 seats you can use
+- A food counter with a wooden worktop, food display, sink, coffee machines, menu board and pick up area
+- Two members of staff in BREW aprons, and six customers
+- Indoor tables with six free seats you can use
 - Working front doors
 - Four self service vending machines selling six BREW drinks and foods
 - Two BREW robots that walk around inside, and four ceiling turrets that come down as a warning if you hit one
@@ -73,10 +79,10 @@ To uninstall, remove it in Vortex, or delete these from your Cyberpunk 2077 fold
 - Phantom Liberty (Native Interactions Framework needs it too)
 - RED4ext (loads ArchiveXL, TweakXL and Codeware)
 - ArchiveXL (adds the cafe and removes the old front)
-- TweakXL (adds the BREW fast travel point, items and robots)
-- Cyber Engine Tweaks (runs the bar marker, the seats, the robots and the turrets)
+- TweakXL (adds the BREW fast travel point, items, robots and people)
+- Cyber Engine Tweaks (runs the bar marker, the seats, the staff and customers, the robots and the turrets)
 - Native Interactions Framework (makes the seats usable)
-- Codeware and redscript (needed by Native Interactions Framework; redscript also runs the self service menu, and Codeware places the robots and turrets)
+- Codeware and redscript (needed by Native Interactions Framework; redscript also runs the self service menu, and Codeware places the people, robots and turrets)
 
 Please also install anything those mods need.
 
@@ -106,9 +112,15 @@ Changing or reusing your files: ask permission first.
 Selling or paywalling: not allowed. CD PROJEKT RED forbids this.
 
 FILE TO UPLOAD
-RT-BREW_JapantownCafe-1.0.10.zip, as the Main File, version 1.0.10
+RT-BREW_JapantownCafe-1.1.0.zip, as the Main File, version 1.1.0
 
 CHANGELOG
+1.1.0 - The food counter opens.
+- New food counter on the left as you walk in: wooden worktop, till, food display, sink, coffee machines, a menu board and a pick up area.
+- The people have arrived: two members of staff in BREW aprons, and six customers ordering, waiting, eating and relaxing.
+- Four tables inside with ten BREW chairs. Six of the chairs are free for you to use.
+- Three more BREW bins, and warm lights over the counter and tables.
+- The robots' walking routes have moved to stay clear of the counter and tables.
 1.0.10 - Injured robots limp again.
 - The game's own injured-leg walks are back on the BREW robots. Their normal walk from 1.0.9 stays.
 1.0.9 - Robot walk fix.

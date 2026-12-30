@@ -1,12 +1,12 @@
 BREW - JAPANTOWN CAFE
-Version 1.0.10   |   Cyberpunk 2077 patch 2.51 with Phantom Liberty
+Version 1.1.0   |   Cyberpunk 2077 patch 2.51 with Phantom Liberty
 
 NEEDS
 Phantom Liberty, RED4ext, ArchiveXL, TweakXL, Codeware, redscript, Cyber Engine Tweaks,
 Native Interactions Framework (seats), and anything those mods need.
 
 INSTALL
-Install RT-BREW_JapantownCafe-1.0.10.zip with Vortex, or unzip it into the Cyberpunk 2077 folder.
+Install RT-BREW_JapantownCafe-1.1.0.zip with Vortex, or unzip it into the Cyberpunk 2077 folder.
 
 REMOVE
 Remove it in Vortex, or delete:
@@ -18,6 +18,9 @@ Remove it in Vortex, or delete:
   r6\tweaks\zz_BREW_Items.yaml
   archive\pc\mod\BREW_JapantownCafe_Robots.archive
   r6\tweaks\zz_BREW_Robots.yaml
+  archive\pc\mod\BREW_JapantownCafe_Staff.archive
+  r6\tweaks\zz_BREW_Staff.yaml
+  bin\x64\plugins\cyber_engine_tweaks\mods\BrewStaff
   bin\x64\plugins\cyber_engine_tweaks\mods\BrewRobots
   r6\scripts\BREW_JapantownCafe
   bin\x64\plugins\cyber_engine_tweaks\mods\BrewBarMarker

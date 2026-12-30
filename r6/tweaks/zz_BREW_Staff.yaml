@@ -1,0 +1,114 @@
+# BREW - Japantown Cafe: counter staff and guests.
+# The staff use their own BREW entities (brew\npc). The guests are ordinary Night City people from the game.
+
+Character.BREW_Barista:
+  $type: gamedataCharacter_Record
+  affiliation: Factions.Civilian
+  appearanceName: brew_barista
+  archetypeName: humanoid
+  audioMeleeMaterial: Flesh
+  baseAttitudeGroup: friendly
+  canHaveGenericTalk: True
+  characterType: NPCType.Human
+  communitySquad: Squad_Basic
+  defaultCrosshair: Crosshairs.NoWeapon
+  displayName: LocKey("BREW-Barista-Name")
+  dropsControlledLoot: False
+  dropsMoneyOnDeath: False
+  dropsWeaponOnDeath: False
+  entityTemplatePath: brew\npc\brew_barista.ent
+  isBumpable: False
+  isChild: False
+  isCrowd: False
+  isLightCrowd: False
+  lootDrop: LootTables.Empty
+  rarity: NPCRarity.Normal
+  reactionPreset: ReactionPresets.NoReaction
+  scannerModulePreset: ScanningNPCPresets.ScannerPreset_NPCFull
+  sensePreset: Senses.Relaxed
+  threatTrackingPreset: TargetTracking.DefaultPreset
+  uiNameplate: UINameplate.QuestSettings
+
+Character.BREW_Server:
+  $type: gamedataCharacter_Record
+  affiliation: Factions.Civilian
+  appearanceName: brew_server
+  archetypeName: humanoid
+  audioMeleeMaterial: Flesh
+  baseAttitudeGroup: friendly
+  canHaveGenericTalk: True
+  characterType: NPCType.Human
+  communitySquad: Squad_Basic
+  defaultCrosshair: Crosshairs.NoWeapon
+  displayName: LocKey("BREW-Server-Name")
+  dropsControlledLoot: False
+  dropsMoneyOnDeath: False
+  dropsWeaponOnDeath: False
+  entityTemplatePath: brew\npc\brew_server.ent
+  isBumpable: False
+  isChild: False
+  isCrowd: False
+  isLightCrowd: False
+  lootDrop: LootTables.Empty
+  rarity: NPCRarity.Normal
+  reactionPreset: ReactionPresets.NoReaction
+  scannerModulePreset: ScanningNPCPresets.ScannerPreset_NPCFull
+  sensePreset: Senses.Relaxed
+  threatTrackingPreset: TargetTracking.DefaultPreset
+  uiNameplate: UINameplate.QuestSettings
+
+Character.BREW_Guest_Woman:
+  $type: gamedataCharacter_Record
+  affiliation: Factions.Civilian
+  appearanceName: service__vendor_wa__cct_cpz_food_01
+  archetypeName: humanoid
+  audioMeleeMaterial: Flesh
+  baseAttitudeGroup: friendly
+  canHaveGenericTalk: True
+  characterType: NPCType.Human
+  communitySquad: Squad_Basic
+  defaultCrosshair: Crosshairs.NoWeapon
+  displayName: LocKey("BREW-Guest-Name")
+  dropsControlledLoot: False
+  dropsMoneyOnDeath: False
+  dropsWeaponOnDeath: False
+  entityTemplatePath: base\characters\entities\service\service__vendor_wa.ent
+  isBumpable: False
+  isChild: False
+  isCrowd: False
+  isLightCrowd: False
+  lootDrop: LootTables.Empty
+  rarity: NPCRarity.Normal
+  reactionPreset: ReactionPresets.NoReaction
+  scannerModulePreset: ScanningNPCPresets.ScannerPreset_NPCFull
+  sensePreset: Senses.Relaxed
+  threatTrackingPreset: TargetTracking.DefaultPreset
+  uiNameplate: UINameplate.QuestSettings
+
+Character.BREW_Guest_Man:
+  $type: gamedataCharacter_Record
+  affiliation: Factions.Civilian
+  appearanceName: service__vendor_ma__wat_kab_clothingshop_01
+  archetypeName: humanoid
+  audioMeleeMaterial: Flesh
+  baseAttitudeGroup: friendly
+  canHaveGenericTalk: True
+  characterType: NPCType.Human
+  communitySquad: Squad_Basic
+  defaultCrosshair: Crosshairs.NoWeapon
+  displayName: LocKey("BREW-Guest-Name")
+  dropsControlledLoot: False
+  dropsMoneyOnDeath: False
+  dropsWeaponOnDeath: False
+  entityTemplatePath: base\characters\entities\service\service__vendor_ma.ent
+  isBumpable: False
+  isChild: False
+  isCrowd: False
+  isLightCrowd: False
+  lootDrop: LootTables.Empty
+  rarity: NPCRarity.Normal
+  reactionPreset: ReactionPresets.NoReaction
+  scannerModulePreset: ScanningNPCPresets.ScannerPreset_NPCFull
+  sensePreset: Senses.Relaxed
+  threatTrackingPreset: TargetTracking.DefaultPreset
+  uiNameplate: UINameplate.QuestSettings

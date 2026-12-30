@@ -2,7 +2,7 @@
 -- retractable ceiling turrets inside BREW - Japantown Cafe.
 -- When either BREW robot is attacked, all 4 ceiling turrets lower/deploy as a warning
 -- and follow V WITHOUT opening fire, then retract back into the ceiling after 20s of calm.
--- The robots stroll between fixed points in the empty room and stop at each one for a while.
+-- The robots stroll between fixed points on the open floor and stop at each one for a while.
 
 local TAG_NAME = "BrewRobots"
 local ROBOT_RECORD_ID = "Character.BREW_Robot"
@@ -38,7 +38,7 @@ local TURRETS = {
 -- straight lines (ignoreNavigation) and every point and line must be clear of walls and furniture.
 local ROOM = { x = -561.73, y = 918.74, z = 19.96, ax = 0.57353, ay = 0.81917, bx = -0.81880, by = 0.57408 }
 local PATROLS = {
-    { { a = 11.7, b = 6.7 }, { a = 15.5, b = 7.4 }, { a = 14.5, b = 5.4 }, { a = 8.0, b = 5.6 }, { a = 4.0, b = 7.2 } },
+    { { a = 11.7, b = 6.7 }, { a = 14.2, b = 6.6 }, { a = 14.2, b = 9.8 }, { a = 10.6, b = 9.8 }, { a = 10.4, b = 6.4 } },
     { { a = 11.6, b = 2.6 }, { a = 15.0, b = 2.6 }, { a = 8.0, b = 3.0 }, { a = 4.0, b = 2.6 } },
 }
 local PAUSE_MIN, PAUSE_MAX = 8.0, 18.0

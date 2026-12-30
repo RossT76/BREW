@@ -1,5 +1,12 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.1.0 - The food counter opens.
+- New food counter on the left as you walk in: wooden worktop, till, food display, sink, coffee machines, a menu board and a pick up area.
+- The people have arrived: two members of staff in BREW aprons, and six customers ordering, waiting, eating and relaxing.
+- Four tables inside with ten BREW chairs. Six of the chairs are free for you to use.
+- Three more BREW bins, and warm lights over the counter and tables.
+- The robots' walking routes have moved to stay clear of the counter and tables.
+
 1.0.10 - Injured robots limp again.
 - The game's own injured-leg walks are back on the BREW robots. Their normal walk from 1.0.9 stays.
 

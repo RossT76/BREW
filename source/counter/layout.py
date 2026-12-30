@@ -1,0 +1,71 @@
+import math
+O=(-561.73,918.74); u=(.57353,.81917); v=(-.81880,.57408); FZ=19.96
+YA=-35.0  # yaw of a node whose +x runs along... local +y = +a
+def world(a,b,z=0): return (O[0]+a*u[0]+b*v[0],O[1]+a*u[1]+b*v[1],FZ+z)
+# yaw for "local +y points to": +a=-35, -a=145, +b(street)=55, -b(back wall)=-125
+TO=dict(pa=-35.,ma=145.,pb=55.,mb=-125.)
+L=[]; 
+def put(m,a,b,z=0,yaw=145.,s=1.,app='default',col=None,name=None): L.append(dict(m=m,a=a,b=b,z=z,yaw=yaw,s=s,app=app,col=col,name=name or m.split('\\')[-1][:-5]))
+K='base\\environment\\decoration\\furniture\\kitchen\\rich_kitchen_furniture\\'; C='brew\\counter\\'; IT='brew\\items\\models\\'
+AF=17.44            # counter origin ; front face a=17.20, staff edge a=17.66
+put(C+'showcase.mesh',17.22,11.3,0,145); put(C+'shelves.mesh',17.22,11.3,0,145)
+put(C+'counter_a.mesh',AF,8.8,0,-35); put(C+'counter_a.mesh',AF,6.8,0,-35); put(C+'counter_c.mesh',AF,4.8,0,-35); put(C+'worktop.mesh',AF,8.8,0,-35)
+put(C+'counter_door.mesh',17.58,3.98,0,-125)   # local +x runs towards +a
+put(C+'end_panel.mesh',18.36,11.27,0,55); put(C+'front_logo.mesh',17.18,7.8,.66,145); put(C+'front_logo.mesh',17.18,5.8,.66,145)
+put(C+'menu.mesh',19.80,7.4,2.75,145)
+B=19.86; W='rich_wood'
+b=11.3
+for k,(m,w) in enumerate((('rich_kitchen_furniutre_c',1.4),('rich_kitchen_furniutre_b',1.4),('rich_kitchen_furniutre_c',1.4),('rich_kitchen_furniutre_c',1.4),('rich_kitchen_furniutre_c',1.4),('rich_kitchen_furniutre_a',.61))):
+    put(K+m+'.mesh',B,b,0,145,app=W); b=round(b-w,3)
+EA='base\\environment\\decoration\\electronics\\appliances\\'
+APP={}
+def app(m,*x,**k): put('?'+m,*x,**k)
+app('morgue_sink_a_tap_a',B-.12,9.55,.98,-35,.72)
+app('coffee_machine_d_neokitsch',B-.45,7.9,1.0,-35); app('coffee_machine_a',B-.45,7.2,1.0,145); app('coffee_machine_c',B-.45,6.5,1.0,145)
+app('kitchen_appliance_a',B-.45,5.7,1.0,145); app('kitchen_appliance_d',B-.45,11.0,1.0,145)
+app('takeout_cup_stack_a_empty',B-.35,7.6,1.0,0); app('takeout_cup_stack_b_empty',B-.35,6.95,1.0,0); app('takeout_cup_stack_a_empty',B-.35,6.85,1.0,40); app('takeout_cup_stack_b_empty',B-.55,6.15,1.0,0)
+app('kitchen_tray_a',B-.45,10.35,1.0,145); app('kitchen_tray_b',B-.45,4.9,1.0,145)
+app('cash_register_a',17.47,8.35,1.112,145)
+put(C+'label_order.mesh',17.36,7.35,1.112,145); put(C+'label_pickup.mesh',17.36,4.3,1.112,145)
+# finished orders at the pick-up end
+app('kitchen_tray_a',17.42,4.78,1.112,55)
+for m,a,bb,y in (('coffee',17.36,4.92,20),('coffee',17.50,4.90,80),('pastry',17.43,4.68,55),('sandwich',17.42,3.97,100)): put(IT+m+'.mesh',a,bb,1.125 if bb>4.5 else 1.112,y)
+app('takeout_cup_stack_b_empty',17.5,5.25,1.112,0); app('takeout_cup_stack_a_empty',17.38,5.27,1.112,0)
+# food display, three levels (glass front a=17.22, back a=17.70)
+def row(m,b0,n,step,z,aa,yaw): 
+    for k in range(n): put(IT+m+'.mesh',aa,b0-k*step,z,yaw+(k*37%11-5))
+z0,z1,z2=.054,.366,.666
+row('pastry',11.12,6,.2,z2,17.36,-125+90); row('pastry',11.12,6,.2,z2,17.52,-125+90); row('sandwich',9.80,5,.2,z2,17.36,145); row('sandwich',9.80,5,.2,z2,17.54,145)
+row('sandwich',11.12,6,.2,z1,17.36,145); row('noodlepot',9.80,6,.16,z1,17.36,145); row('noodlepot',9.80,6,.16,z1,17.53,145)
+row('water',11.14,9,.12,z0,17.36,145); row('water',11.14,9,.12,z0,17.50,145); row('tea',9.90,7,.14,z0,17.36,145); row('noodlepot',9.88,6,.16,z0,17.53,145)
+app('decoset_food_tray_a',17.46,10.9,1.0,55); app('decoset_food_tray_c',17.46,9.3,1.0,55); app('mixed_fast_food_k_takeout',17.5,8.95-.02,1.0,145) 
+# bins
+BIN='flesh_and_chrome\\props\\brew_bin.mesh'
+bins=[(17.0,3.0),(17.55,3.0),(9.3,11.9)]
+for a,bb in bins: put(BIN,a,bb,0,145 if a>15 else 55)
+# tables: (a,b,[angles of the chairs seen from the table, room degrees])
+TB='brew\\furniture\\bar_table_a.mesh'; CH='brew\\furniture\\bar_lounge_chair_a.mesh'; TS=.93; CS=.95; CD=.86
+tables=[('T1',6.9,9.9,(0,180)),('T2',3.0,10.2,(60,200,300)),('T3',6.4,6.0,(90,210,330)),('T4',2.6,6.0,(0,180))]
+chairs={}
+for n,a,bb,an in tables:
+    put(TB,a,bb,0,55,TS,name='Inside_Table_'+n)
+    for k,g in enumerate(an):
+        r=math.radians(g); ca,cb=a+CD*math.cos(r),bb+CD*math.sin(r); da,db=-math.cos(r),-math.sin(r)
+        wx,wy=da*u[0]+db*v[0],da*u[1]+db*v[1]; f=math.degrees(math.atan2(-wx,wy))  # yaw the sitter looks along
+        chairs[f'{n}_{k+1}']=(ca,cb,f); put(CH,ca,cb,0,f-90,CS,name=f'Inside_Chair_{n}_{k+1}')
+def ahead(c,d): # point d in front of a chair centre
+    ca,cb,f=c; w=(-math.sin(math.radians(f)),math.cos(math.radians(f))); x,y,z=world(ca,cb); x+=w[0]*d; y+=w[1]*d; return x,y
+def ab(x,y): 
+    dx,dy=x-O[0],y-O[1]; return dx*u[0]+dy*u[1],dx*v[0]+dy*v[1]
+TT=.8*TS
+def onTable(m,ch,d,side,yaw=0):
+    x,y=ahead(chairs[ch],d); f=math.radians(chairs[ch][2]); x+=math.cos(f)*side; y+=math.sin(f)*side; a,b=ab(x,y); put(IT+m+'.mesh',a,b,TT,yaw)
+# guests: workspot, position, yaw
+def seat(ch,d=.08): x,y=ahead(chairs[ch],d); a,b=ab(x,y); return a,b,chairs[ch][2]
+NP=[('barista','rag',17.98,5.95,145.,'f','stand_bar_lean0__rh_on_rag__01'),('server','glass',18.05,7.75,145.,'m','stand__lh_glass_rh_rag__01'),
+ ('queue','wait',16.35,7.8,-35.,'m',None),('pickup','phone_stand',16.35,4.35,-35.,'f','stand__2h_phone__03'),
+ ('eat',"burger",*seat('T1_1'),'m',None),('chat','lean',*seat('T1_2'),'f',None),('phone','phone_sit',*seat('T3_2'),'f','sit_chair_lean180__2h_phone__01'),('tablet','tablet',*seat('T2_1'),'f','sit_chair_lean180__read_tablet__01')]
+onTable('coffee','T1_1',.62,.25); onTable('coffee','T1_2',.55,-.24); onTable('pastry','T1_2',.60,.12,30); onTable('tea','T3_2',.55,.22); onTable('coffee','T2_1',.58,-.2); onTable('sandwich','T2_1',.62,.1,70)
+# colliders: centre a,b, half sizes along a,b, half height
+BOX=[('Counter_Front',17.45,7.55,.26,3.77,.556),('Counter_Door',18.31,3.97,.70,.24,.55),('Counter_End',18.36,11.27,.66,.05,.53),('Counter_Back',19.40,7.50,.46,3.82,.525)]
+LIGHT=[('Counter_Light_1',17.9,10.0,2.6,260,5.5),('Counter_Light_2',17.9,7.6,2.6,260,5.5),('Counter_Light_3',17.9,5.0,2.6,260,5.5),('Display_Light_1',17.40,10.6,.93,30,1.2),('Display_Light_2',17.40,9.5,.93,30,1.2),('Tables_Light_1',6.9,9.9,2.4,140,5),('Tables_Light_2',3.0,10.2,2.4,140,5),('Tables_Light_3',6.4,6.0,2.4,140,5),('Tables_Light_4',2.6,6.0,2.4,140,5)]
