@@ -21,11 +21,11 @@ EA='base\\environment\\decoration\\electronics\\appliances\\'
 APP={}
 def app(m,*x,**k): put('?'+m,*x,**k)
 app('morgue_sink_a_tap_a',B-.14,9.55,.98,-35,.72)
-app('coffee_machine_d_neokitsch',B-.45,7.9,1.0,-35); app('coffee_machine_a',B-.45,7.2,1.0,145); app('coffee_machine_c',B-.45,6.5,1.0,145)
+app('coffee_machine_d_neokitsch',B-.45,7.9,1.0,-35); app('coffee_machine_a',B-.40,7.2,1.0,55); app('coffee_machine_a_pot_a',B-.40,7.2,1.034,55,.98); app('coffee_machine_c',B-.40,6.5,1.0,-125); app('coffee_machine_c_pot_a',B-.485,6.5,1.05,55)
 app('kitchen_appliance_a',B-.45,5.7,1.0,145); app('kitchen_appliance_d',B-.45,11.0,1.0,145)
 app('takeout_cup_stack_a_empty',B-.35,7.6,1.0,0); app('takeout_cup_stack_b_empty',B-.35,6.95,1.0,0); app('takeout_cup_stack_a_empty',B-.35,6.85,1.0,40); app('takeout_cup_stack_b_empty',B-.55,6.15,1.0,0)
 app('kitchen_tray_a',B-.45,10.35,1.0,145); app('kitchen_tray_b',B-.45,4.9,1.0,145)
-app('cash_register_a',17.47,8.35,1.112,145)
+app('cash_register_a',17.43,8.35,1.112,-35); app('cash_register_a_drawer',17.48,8.35,1.120,-35)   # keys and drawer face the staff
 put(C+'label_order.mesh',17.36,7.35,1.112,145); put(C+'label_pickup.mesh',17.36,4.3,1.112,145)
 # finished orders at the pick-up end
 app('kitchen_tray_a',17.42,4.78,1.112,55)

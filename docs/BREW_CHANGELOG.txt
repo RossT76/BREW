@@ -1,5 +1,9 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.2.2 - The missing pieces.
+- The till has its cash drawer, and its keys now face the staff.
+- The coffee machines have their coffee pots and face the counter.
+
 1.2.1 - Everybody in their places.
 - Staff and customers stay where they belong. Before, they drifted away from their chairs, floated, or ended up on or through the counter.
 - The menu board now shows on the wall behind the counter. Before, it was hidden inside the brickwork.
