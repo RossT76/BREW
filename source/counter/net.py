@@ -1,12 +1,12 @@
 import sys; sys.path.insert(0,'/tmp/c'); import layout as Y,numpy as np,math,json
 O=[(a,b,.47) for _,a,b,_ in Y.tables]+[(a,b,.32) for a,b,_ in Y.chairs.values()]+[(p[2],p[3],.32) for p in Y.NP if p[0] in('browse','pickup')]+[(a,b,.21) for a,b in Y.bins]; O=np.array(O); RV=.41
-S=.1; A=np.arange(1.0,16.6,S); B=np.arange(1.3,13.4,S); aa,bb=np.meshgrid(A,B,indexing='ij'); P=np.stack([aa.ravel(),bb.ravel()],1)
+S=.1; A=np.arange(-.7,16.6,S); B=np.arange(-.3,13.4,S); aa,bb=np.meshgrid(A,B,indexing='ij'); P=np.stack([aa.ravel(),bb.ravel()],1)
 def clear(p): return (np.hypot(p[:,None,0]-O[None,:,0],p[:,None,1]-O[None,:,1])-O[None,:,2]).min(1)
-c=np.minimum(clear(P),np.minimum(P[:,0]-.72,np.minimum(17.1-P[:,0],P[:,1]-.75))); ok=c>RV+.02
+c=np.minimum(clear(P),np.minimum(np.where(P[:,1]>2.3,P[:,0]-.72,P[:,0]+1.1),np.minimum(17.1-P[:,0],np.where((P[:,0]>9.2),P[:,1]-.75,P[:,1]+.72)))); ok=c>RV+.02
 Q=P[ok];cq=c[ok]
 def line(p,q):
-    d=q-p; L=(d**2).sum(); t=np.clip(((O[:,:2]-p)@d)/L,0,1); return (np.hypot(*(O[:,:2]-p-t[:,None]*d).T)-O[:,2]).min()
-W=[np.array(p) for p in json.load(open('/tmp/c/refb_0.json'))[6]]; W=[p for p in W if min((np.hypot(*(O[:,:2]-p).T)-O[:,2]).min(),p[0]-.72)>RV]; print('aisle points',len(W))
+    d=q-p; L=(d**2).sum(); t=np.clip(((O[:,:2]-p)@d)/L,0,1); return (np.hypot(*(O[:,:2]-p-t[:,None]*d).T)-O[:,2]).min() if not ((min(p[0],q[0])<1.13 and max(p[1],q[1])>2.35) and min(p[1],q[1])<2.35 and False) else 0
+W=[np.array(p) for p in json.load(open('/tmp/c/refb_0.json'))[6]+[[1.27,4.8],[1.27,3.4]]]; W=[p for p in W if min((np.hypot(*(O[:,:2]-p).T)-O[:,2]).min(),p[0]-.72)>RV]; print('aisle points',len(W))
 N=list(W); idx=np.argsort(-np.minimum(cq,.75)+np.random.default_rng(1).random(len(cq))*.05)
 for i in idx:
     if all(math.dist(Q[i],n)>1.05 for n in N): N.append(Q[i])
@@ -37,4 +37,4 @@ f,ax=plt.subplots(figsize=(12,9))
 for a,b,r in O: ax.add_patch(plt.Circle((a,b),r,color='#C8520F' if r>.4 else '#2A1710'))
 for i,l in enumerate(adj):
     for j in l: ax.plot([pts[i][0],pts[j-1][0]],[pts[i][1],pts[j-1][1]],color='#4488cc',lw=1)
-ax.plot(*X.T,'o',color='#114477',ms=4); ax.axvspan(-1.1,.72,color='#DB6A1C',alpha=.4); ax.axvspan(17.18,17.8,color='#D9B48C'); ax.set_xlim(-1.2,18);ax.set_ylim(0,14);ax.set_aspect('equal'); plt.savefig('/tmp/c/net.png',dpi=70)
+ax.plot(*X.T,'o',color='#114477',ms=4); ax.axvspan(-1.1,.72,color='#DB6A1C',alpha=.4); ax.axvspan(17.18,17.8,color='#D9B48C'); ax.set_xlim(-1.2,18);ax.set_ylim(-1,14);ax.set_aspect('equal'); plt.savefig('/tmp/c/net.png',dpi=70)

@@ -9,7 +9,7 @@ def box(lo,hi,front=None,back=None,oth=BRN,topr=None):
     q.append(quad((x0,y1,z1),(x0,y0,z1),(x0,y0,z0),(x0,y1,z0),oth)); q.append(quad((x1,y0,z1),(x1,y1,z1),(x1,y1,z0),(x1,y0,z0),oth))
     q.append(quad((x1,y0,z1),(x0,y0,z1),(x0,y1,z1),(x1,y1,z1),topr or oth)); q.append(quad((x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),oth)); return q
 def label(r): w=.73;h=.195; return box((-w/2,-.012,.30),(w/2,.012,.30+h),r,r)+box((-.27,-.01,0),(-.25,.01,.30))+box((.25,-.01,0),(.27,.01,.30))+box((-.3,-.05,0),(.3,.05,.012))
-def lowlabel(r): w=.46;h=.123; return box((-w/2,-.012,.010),(w/2,.012,.010+h),r,r)+box((-w/2-.01,-.04,0),(w/2+.01,.04,.012))
+def lowlabel(r): return box((-.28,0,-.075),(.28,.016,.075),r)   # flat plate, back at y 0
 def wood(L,y0,y1,z0,z1):
     # 1 texture metre = 1 m, grain along x ; rects are given in texture pixels of a 2048 "virtual" sheet
     m=2048; b=box((0,y0,z0),(L,y1,z1)); out=[]
@@ -57,7 +57,11 @@ def arrays(q):
     for j,(x,y,z) in enumerate(I):
         if np.dot(np.cross(P[y]-P[x],P[z]-P[x]),N[x])>0: I[j]=(x,z,y)
     return P,U,N,T,I
-OWN['duckboard']=('wood',sum([[(P+np.array([0,.146*k,0]),r) for P,r in wood(6.8,0,.128,.010,.035)] for k in range(6)],[])+sum([[(P+np.array([x,0,0]),r) for P,r in wood(.08,0,.858,0,.010)] for x in (.1,1.7,3.36,5.0,6.62)],[]))
+ORP=(1520,1720,1880,1980)
+OWN['gate']=('signs',box((1.92,-.03,0),(2.44,0,1.053),oth=ORP)+box((.92,-.025,.04),(1.90,.012,.98),(63,1024,837,1758),ORP,oth=ORP)
+ +box((1.76,.012,.72),(1.80,.034,.90))+box((.90,-.045,0),(.92,-.03,.98))+box((1.90,-.045,0),(1.92,-.03,.98)))   # end of the counter: gate and a fixed panel
+OWN['gate_cap']=('wood',wood(.98,-.05,.035,.98,1.02))
+OWN['duckboard']=('wood',sum([[(P+np.array([0,.146*k,0]),r) for P,r in wood(6.8,0,.128,.050,.080)] for k in range(6)],[])+sum([[(P+np.array([x,0,0]),r) for P,r in wood(.08,0,.858,0,.050)] for x in (.1,1.7,3.36,5.0,6.62)],[]))
 OWN['booth_top']=('wood',booth_top())
 def cn(v): return {'$type':'CName','$storage':'string','$value':v}
 def res(p): return {'DepotPath':{'$type':'ResourcePath','$storage':'string','$value':p},'Flags':'Default'}
@@ -81,6 +85,6 @@ def build(name):
     for k,i in zip('XYZ',range(3)): h['quantizationOffset'][k]=float(O[i]); h['quantizationScale'][k]=float(S[i]); r['boundingBox']['Min'][k]=float(lo[i]); r['boundingBox']['Max'][k]=float(hi[i])
     c=h['renderChunkInfos'][0]; c['chunkVertices']['byteOffsets']['Elements']=off+[0]; c['numIndices']=I.size; c['numVertices']=n
     r['appearances']=r['appearances'][:1]; r['appearances'][0]['Data']['chunkMaterials']=[cn('brew')]; r['materialEntries']=r['materialEntries'][:1]; r['materialEntries'][0]['name']=cn('brew')
-    lit={'menu':0,'label_order':0,'label_pickup':0,'front_board':0,'front_logo':0,'end_panel':0}.get(name)
+    lit={'menu':0,'label_order':0,'label_pickup':0,'front_board':0,'front_logo':0,'end_panel':0,'gate':0}.get(name)
     r['localMaterialBuffer']['materials']=[signmat('brew\\counter\\wood_d.xbm',.45) if kind=='wood' else signmat('brew\\counter\\signs_d.xbm',.6,lit)]
     return D

@@ -1,6 +1,6 @@
 # BREW - Japantown Cafe
 
-**Version 1.5.0** | **Cyberpunk 2077 patch 2.51 with Phantom Liberty**
+**Version 1.6.0** | **Cyberpunk 2077 patch 2.51 with Phantom Liberty**
 
 Turns a boarded-up building in Japantown, Westbrook into **BREW**, a new coffee shop that's about to open — with outdoor seating, neon signs, working doors, a staffed food counter, indoor tables, a self-service corner, and its own fast travel point.
 
@@ -9,7 +9,7 @@ Turns a boarded-up building in Japantown, Westbrook into **BREW**, a new coffee 
 - Glass shop front with a neon **BREW** sign and glowing coffee cup
 - Outdoor tables, chairs, and BREW umbrellas in brand colours, with 12 usable seats
 - Staffed food counter inside: wooden worktop, food display, sink, coffee machines, menu board and pick-up area
-- Two members of staff in BREW aprons who sell all six BREW items at the till, and six customers, plus twelve indoor tables with 44 free usable seats and four booths with eight more
+- Two members of staff in BREW aprons who sell all six BREW items at the till, and six customers, plus fifteen lantern-lit indoor tables with 56 free usable seats and four booths with eight more
 - Working front doors
 - Four self-service vending machines inside selling six custom BREW drinks and foods (**BREW Coffee**, **BREW Tea**, **BREW Water**, **BREW Sandwich**, **BREW Pastry**, **BREW Noodle Pot**) with custom icons and button artwork
 - Two BREW robots that walk around inside, and four retractable ceiling turrets that lower and face you as a warning (they never fire) if you hit one
@@ -47,7 +47,7 @@ bin/x64/plugins/cyber_engine_tweaks/mods/
   BrewBarMarker/init.lua               # Persistent map marker & fast travel registration
   BrewRobots/init.lua                  # Robot patrols & turret warning
   nativeInteractions/projects/
-    BREW_JapantownCafe.json            # 12 outdoor and 52 indoor usable seats
+    BREW_JapantownCafe.json            # 12 outdoor and 64 indoor usable seats
 r6/scripts/BREW_JapantownCafe/
   brew_people.reds                     # Counter staff, customers & the shop at the till
   brew_vending.reds                    # Self-service vending machine menu & icon fix

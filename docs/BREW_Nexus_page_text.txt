@@ -5,7 +5,7 @@ NAME
 BREW - Japantown Cafe
 
 VERSION
-1.5.0
+1.6.0
 
 CATEGORY
 Locations (or the closest match offered)
@@ -64,7 +64,7 @@ To uninstall, remove it in Vortex, or delete these from your Cyberpunk 2077 fold
 - Outdoor tables, chairs and BREW umbrellas in the brand colours, with 12 seats you can use
 - A food counter with a wooden worktop, food display, sink, coffee machines, menu board and pick up area
 - Two members of staff in BREW aprons who sell all six BREW items at the till, and six customers
-- Twelve indoor tables with 44 free seats you can use
+- Fifteen lantern-lit indoor tables with 56 free seats you can use
 - Four orange leather booths with eight more seats you can use
 - Working front doors
 - Four self service vending machines selling six BREW drinks and foods
@@ -112,9 +112,18 @@ Changing or reusing your files: ask permission first.
 Selling or paywalling: not allowed. CD PROJEKT RED forbids this.
 
 FILE TO UPLOAD
-RT-BREW_JapantownCafe-1.5.0.zip, as the Main File, version 1.5.0
+RT-BREW_JapantownCafe-1.6.0.zip, as the Main File, version 1.6.0
 
 CHANGELOG
+1.6.0 - Lanterns and a fuller room.
+- Three more round tables in the empty area beside the vending machines: 15 tables and 60 chairs, 56 of them free for you.
+- A lit lantern on every table inside, including the booths, like the ones on the patio. Six tables also have an ashtray.
+- The loose flap at the pick up end is now a proper BREW gate that closes off the staff area.
+- The ORDER HERE sign is now fixed to the front edge of the worktop, just below the till.
+- The staff stand a little higher, to keep the barista's hands out of the worktop.
+- One of the two bins at the pick up end has moved beside the vending machines. The bin by the doors has moved to the window, with its label facing into the room.
+- The robots also walk around the new tables.
+
 1.5.0 - Room to wander.
 - Four chairs at each of the 12 round tables: 48 chairs, 44 of them free for you.
 - The tables and chairs are now set out loosely, at different angles, like a real cafe.

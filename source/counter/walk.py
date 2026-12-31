@@ -1,13 +1,14 @@
 import sys; sys.path.insert(0,'/tmp/c'); import layout as Y,numpy as np,math
 from collections import deque
-S=.05; A=np.arange(-1.1,19.6,S); Bb=np.arange(-.0,14.1,S); G=np.ones((len(A),len(Bb)),bool); aa,bb=np.meshgrid(A,Bb,indexing='ij'); RV=.32
+S=.05; A=np.arange(-1.1,19.6,S); Bb=np.arange(-.7,14.1,S); G=np.ones((len(A),len(Bb)),bool); aa,bb=np.meshgrid(A,Bb,indexing='ij'); RV=.32
 for n,a,b,_ in Y.tables: G&=np.hypot(aa-a,bb-b)>.45+RV
 for n,(a,b,f) in Y.chairs.items(): G&=np.hypot(aa-a,bb-b)>.31+RV
 for n,a,b,ha,hb,hh,*z in Y.BOX:
     if n=='Duckboard': continue
     G&=~((abs(aa-a)<ha+RV)&(abs(bb-b)<hb+RV))
+G&=~((aa>9.75-RV)&(aa<14.75+RV)&(bb<.15+RV)); G&=bb>-.72+RV
 for a,b in Y.bins: G&=np.hypot(aa-a,bb-b)>.2+RV
-seen=np.zeros_like(G); q=deque([(int((12.3+1.1)/S),int(13.0/S))]); print('door free',G[q[0]]); seen[q[0]]=1
+seen=np.zeros_like(G); q=deque([(int((12.3+1.1)/S),int(13.7/S))]); print('door free',G[q[0]]); seen[q[0]]=1
 while q:
     i,j=q.popleft()
     for x,y in((i+1,j),(i-1,j),(i,j+1),(i,j-1)):

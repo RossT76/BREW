@@ -41,6 +41,8 @@ for e in Y.L:
         D=json.load(open(f'/tmp/n/ij/{n}.mesh.json'))['Data']['RootChunk']; 
         for P,I,mn in load(n,None,'/tmp/n/ij')[0]: obj(P,I,flat('it_'+n,dict(coffee=ORG,tea=(.55,.2,.05),water=(.5,.7,.8),pastry=(.6,.3,.08),sandwich=(.75,.5,.25),noodlepot=(.8,.65,.45))[n]),loc,e['yaw'],e['s'])
         continue
+    if n in('japanese_lantern_b','ashtray_kitsch_custom'):
+        h,w=(.27,.07) if n[0]=='j' else (.05,.07); q=[(x,y,z) for z in(0,h) for x,y in((-w,-w),(w,-w),(w,w),(-w,w))]; obj(np.array(q,float),[(0,1,2),(0,2,3),(4,6,5),(4,7,6),(0,4,5),(0,5,1),(1,5,6),(1,6,2),(2,6,7),(2,7,3),(3,7,4),(3,4,0)],flat(n,(1,.85,.6) if n[0]=='j' else (.02,.01,.01)),loc,e['yaw'],1); continue
     jd='/tmp/n/ij' if n=='bin_clean' else '/tmp/bo/j' if os.path.exists(f'/tmp/bo/j/{SRC.get(n,n)}.mesh.json') and n.startswith('booth') else '/tmp/n/ij' if os.path.exists(f'/tmp/n/ij/{n}.mesh.json') else '/tmp/k/j'
     for P,I,mn in load(SRC.get(n,n),e['app'] if n not in SRC else None,jd)[0]: obj(P,I,pick(mn,n,n in SRC),loc,e['yaw'],e['s'])
 # room
@@ -75,5 +77,5 @@ for n,a,b,z,i,rad in Y.LIGHT:
     w=Y.world(a,b,0); l=bpy.data.lights.new(n,'POINT'); l.energy=i*.22; l.color=(1,.8,.55); l.shadow_soft_size=.1; o=bpy.data.objects.new(n,l); o.location=(w[0]-Y.O[0],w[1]-Y.O[1],z); bpy.context.collection.objects.link(o)
 def view(a,b,z,ta,tb,tz,out,lens=24):
     p=Y.world(a,b); t=Y.world(ta,tb); cam((p[0]-Y.O[0],p[1]-Y.O[1],z),(t[0]-Y.O[0],t[1]-Y.O[1],tz),lens=lens,res=(1300,760)); bpy.context.scene.render.filepath=out; bpy.ops.render.render(write_still=True)
-V=dict(all=(13.6,12.9,4.6,4.4,6.4,.2),plan=(7.2,7.9,17,7.2,8,0),bend=(2.9,4.6,1.5,.3,5.9,.35),pk2=(14.4,4.0,1.75,17.9,5.0,.95),till2=(15.4,7.7,1.68,18.2,7.75,1.35),back2=(18.65,4.6,1.7,17.7,6.3,.95),back=(18.55,3.9,1.75,17.6,7.0,.9),pick=(14.6,3.4,1.75,17.9,5.0,.8),seat=(.25,3.9,1.15,.1,5.3,.75),booth=(4.6,4.2,1.9,-.6,8.4,.6),over=(8.6,8,4.2,1.2,8.2,.3),door=(11.8,13.6,1.75,17.6,6.6,1.0),front=(12.6,7.4,1.7,19,7.4,1.1),tables=(12.5,9,2.6,4,8,.5),top=(15.6,7.5,5.4,18.4,7.4,.6),staff=(18.7,3.0,2.1,18.2,8,.9))
+V=dict(gate=(16.0,1.4,1.75,18.3,4.6,.75),backr=(9.6,3.1,2.2,1.5,2.6,.3),till3=(15.2,7.9,1.65,17.6,8.1,1.15),all=(13.6,12.9,4.6,4.4,6.4,.2),plan=(7.2,7.9,17,7.2,8,0),bend=(2.9,4.6,1.5,.3,5.9,.35),pk2=(14.4,4.0,1.75,17.9,5.0,.95),till2=(15.4,7.7,1.68,18.2,7.75,1.35),back2=(18.65,4.6,1.7,17.7,6.3,.95),back=(18.55,3.9,1.75,17.6,7.0,.9),pick=(14.6,3.4,1.75,17.9,5.0,.8),seat=(.25,3.9,1.15,.1,5.3,.75),booth=(4.6,4.2,1.9,-.6,8.4,.6),over=(8.6,8,4.2,1.2,8.2,.3),door=(11.8,13.6,1.75,17.6,6.6,1.0),front=(12.6,7.4,1.7,19,7.4,1.1),tables=(12.5,9,2.6,4,8,.5),top=(15.6,7.5,5.4,18.4,7.4,.6),staff=(18.7,3.0,2.1,18.2,8,.9))
 for k in sys.argv[1:] or V: view(*V[k],f'/tmp/c/p_{k}.png')

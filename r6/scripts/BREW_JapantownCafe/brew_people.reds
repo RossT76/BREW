@@ -65,8 +65,8 @@ public class BrewPeopleSystem extends ScriptableSystem {
   // The first person on the list is the one who serves at the till.
   private func FillList() -> Void {
     ArrayClear(this.m_people);
-    this.Add(t"Character.BREW_Server", n"brew_server", r"brew\\npc\\ws_glass.ent", -557.831, 938.258, 19.995, 145.0); // server
-    this.Add(t"Character.BREW_Barista", n"brew_barista", r"brew\\npc\\ws_rag.ent", -556.301, 936.868, 19.995, 145.0); // barista
+    this.Add(t"Character.BREW_Server", n"brew_server", r"brew\\npc\\ws_glass.ent", -557.831, 938.258, 20.040, 145.0); // server
+    this.Add(t"Character.BREW_Barista", n"brew_barista", r"brew\\npc\\ws_rag.ent", -556.301, 936.868, 20.040, 145.0); // barista
     this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__wat_kab_clothingshop_01", r"brew\\npc\\ws_wait.ent", -560.516, 937.735, 19.960, -35.0); // browse
     this.Add(t"Character.BREW_Guest_Woman", n"service__vendor_wa__cct_cpz_food_01", r"brew\\npc\\ws_phone_stand.ent", -556.529, 935.061, 19.960, -35.0); // pickup
     this.Add(t"Character.BREW_Guest_Man", n"service__vendor_ma__mq023__street_vendor_karim", r"brew\\npc\\ws_burger.ent", -563.370, 930.933, 19.960, -179.7); // eat
