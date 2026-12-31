@@ -1,5 +1,10 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.6.2 - Tidying up.
+- The PICK UP sign is now a flat plate on the front edge of the worktop, to match ORDER HERE.
+- The bin by the doors is now on the other side of them, and the other one stands in the gap between the vending machines.
+- The robots' walk is adjusted to keep clear of the moved bins.
+
 1.6.1 - Open for orders.
 - "Order food and drink" at the till now shows all six BREW items to buy. Before, the shop opened empty.
 

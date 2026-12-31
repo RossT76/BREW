@@ -5,7 +5,7 @@ NAME
 BREW - Japantown Cafe
 
 VERSION
-1.6.1
+1.6.2
 
 CATEGORY
 Locations (or the closest match offered)
@@ -112,9 +112,14 @@ Changing or reusing your files: ask permission first.
 Selling or paywalling: not allowed. CD PROJEKT RED forbids this.
 
 FILE TO UPLOAD
-RT-BREW_JapantownCafe-1.6.1.zip, as the Main File, version 1.6.1
+RT-BREW_JapantownCafe-1.6.2.zip, as the Main File, version 1.6.2
 
 CHANGELOG
+1.6.2 - Tidying up.
+- The PICK UP sign is now a flat plate on the front edge of the worktop, to match ORDER HERE.
+- The bin by the doors is now on the other side of them, and the other one stands in the gap between the vending machines.
+- The robots' walk is adjusted to keep clear of the moved bins.
+
 1.6.1 - Open for orders.
 - "Order food and drink" at the till now shows all six BREW items to buy. Before, the shop opened empty.
 

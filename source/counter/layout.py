@@ -26,7 +26,7 @@ app('kitchen_appliance_a',B-.45,5.7,1.0,145); app('kitchen_appliance_d',B-.45,11
 app('takeout_cup_stack_a_empty',B-.35,7.6,1.0,0); app('takeout_cup_stack_b_empty',B-.35,6.95,1.0,0); app('takeout_cup_stack_a_empty',B-.35,6.85,1.0,40); app('takeout_cup_stack_b_empty',B-.55,6.15,1.0,0)
 app('kitchen_tray_a',B-.45,10.35,1.0,145); app('kitchen_tray_b',B-.45,4.9,1.0,145)
 app('cash_register_a',17.43,8.35,1.112,-35); app('cash_register_a_drawer',17.48,8.35,1.120,-35)   # keys and drawer face the staff
-put(C+'label_order.mesh',17.177,8.35,1.008,145); put(C+'label_pickup.mesh',17.36,4.22,1.112,145)
+put(C+'label_order.mesh',17.177,8.35,1.008,145); put(C+'label_pickup.mesh',17.177,4.22,1.008,145)
 # finished orders at the pick-up end
 app('kitchen_tray_a',17.42,4.78,1.112,55)
 for m,a,bb,y in (('coffee',17.36,4.92,20),('coffee',17.50,4.90,80),('pastry',17.43,4.68,55),('sandwich',17.42,3.97,100)): put(IT+m+'.mesh',a,bb,1.125 if bb>4.5 else 1.112,y)
@@ -41,7 +41,7 @@ row('water',11.14,9,.12,z0,17.36,145); row('water',11.14,9,.12,z0,17.50,145); ro
 app('decoset_food_tray_a',17.46,10.9,1.0,55); app('decoset_food_tray_c',17.46,9.3,1.0,55); app('mixed_fast_food_k_takeout',17.5,8.95-.02,1.0,145) 
 # bins
 BIN=C+'bin_clean.mesh'
-bins=[(17.0,3.0),(15.35,-.48),(10.30,13.75)]   # pick up, vending machines, front doors
+bins=[(17.0,3.0),(12.27,-.48),(14.24,13.75)]   # pick up, vending machines, front doors
 for (a,bb),yw in zip(bins,(145,55,-125)): put(BIN,a,bb,0,yw)   # the label is on the +y side: always towards the room
 # tables: (a,b,[angles of the chairs seen from the table, room degrees])
 TB='brew\\furniture\\bar_table_a.mesh'; CH='brew\\furniture\\bar_lounge_chair_a.mesh'; TS=.93; CS=.95; CD=.86
