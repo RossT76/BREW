@@ -9,6 +9,7 @@ def box(lo,hi,front=None,back=None,oth=BRN,topr=None):
     q.append(quad((x0,y1,z1),(x0,y0,z1),(x0,y0,z0),(x0,y1,z0),oth)); q.append(quad((x1,y0,z1),(x1,y1,z1),(x1,y1,z0),(x1,y0,z0),oth))
     q.append(quad((x1,y0,z1),(x0,y0,z1),(x0,y1,z1),(x1,y1,z1),topr or oth)); q.append(quad((x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),oth)); return q
 def label(r): w=.73;h=.195; return box((-w/2,-.012,.30),(w/2,.012,.30+h),r,r)+box((-.27,-.01,0),(-.25,.01,.30))+box((.25,-.01,0),(.27,.01,.30))+box((-.3,-.05,0),(.3,.05,.012))
+def lowlabel(r): w=.46;h=.123; return box((-w/2,-.012,.010),(w/2,.012,.010+h),r,r)+box((-w/2-.01,-.04,0),(w/2+.01,.04,.012))
 def wood(L,y0,y1,z0,z1):
     # 1 texture metre = 1 m, grain along x ; rects are given in texture pixels of a 2048 "virtual" sheet
     m=2048; b=box((0,y0,z0),(L,y1,z1)); out=[]
@@ -19,7 +20,7 @@ OWN=dict(
  menu=('signs',box((-1.4,-.05,-.7),(1.4,0,.7),(0,0,2048,1024))),
  end_panel=('signs',box((-.65,-.03,0),(.65,.03,1.06),(0,1024,900,1758))),
  front_logo=('signs',[quad((.45,0,.15),(-.45,0,.15),(-.45,0,-.15),(.45,0,-.15),(910,1030,2038,1406))]),
- label_order=('signs',label((920,1440,1481,1591))), label_pickup=('signs',label((1484,1440,2045,1591))),
+ label_order=('signs',lowlabel((920,1440,1481,1591))), label_pickup=('signs',label((1484,1440,2045,1591))),
  shelves=('signs',sum([box((-2.44,-.43,z),(-.06,-.05,z+.014),oth=CRM) for z in (.352,.652)],[])+box((-2.44,-.46,.046),(-.06,-.04,.054),oth=CRM)),
  worktop=('wood',wood(5.0,-.262,.235,1.055,1.112)+wood(5.0,-.262,-.244,.905,1.056)),
  front_board=('signs',box((0,-.232,.10),(5.0,-.05,.90),oth=(1520,1720,1880,1980))))

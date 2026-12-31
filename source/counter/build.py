@@ -69,3 +69,14 @@ if __name__=='__main__':
                     if 'MultilayerSetup' in x: x['MultilayerSetup']=res('brew\\furniture\\ml_bar_table.mlsetup' if dst=='booth_table' else 'brew\\booth\\ml_booth.mlsetup'); log.append(n)
         assert set(log)==used,(used,log); print(dst,log); save(f'brew\\booth\\{dst}.mesh',D)
     save('brew\\booth\\booth_top.mesh',build('booth_top'))
+
+    # ---- clean bins for inside (same model, no dirt or rust)
+    D=json.load(open('/tmp/bo/bt/ml_bin.mlsetup.json'))
+    for l in D['Data']['RootChunk']['layers']:
+        if re.search('dirt|dust|rust|grime|mud|stain|oil',l['material']['DepotPath']['$value'].split('\\')[-1]): l['opacity']=0.0
+    save('brew\\counter\\ml_bin_clean.mlsetup',D)
+    D=json.load(open('/tmp/n/ij/brew_bin.mesh.json')); r=D['Data']['RootChunk']; n=0
+    for m in r['preloadLocalMaterialInstances']:
+        for v in m['Data']['values']:
+            if 'MultilayerSetup' in v: v['MultilayerSetup']=res('brew\\counter\\ml_bin_clean.mlsetup'); n+=1
+    assert n==1; save('brew\\counter\\bin_clean.mesh',D)

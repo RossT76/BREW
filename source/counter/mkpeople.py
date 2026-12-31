@@ -18,5 +18,9 @@ for n,(a,b,f) in Y.chairs.items():
 for n,(a,b,f) in Y.BOOTH_SEATS.items():
     x,y,_=Y.world(a,b); i=json.loads(json.dumps(T)); i['name']='Inside_Booth_'+n
     i['worldIconPosition'].update(x=round(x,4),y=round(y,4),z=20.51); i['workspotPosition'].update(x=round(x,4),y=round(y,4),z=19.96); i['workspotRotation']['yaw']=round((f+360)%360-180,1); i['interactionRange']=1.7; i['choiceUniqueID']=old.get(i['name']) or rnd.randrange(2**29,2**32-1); J['interactions'].append(i)
-ids=[i['choiceUniqueID'] for i in J['interactions']]; assert len(set(ids))==len(ids)==26
+seen=set()
+for i in J['interactions']:
+    while i['choiceUniqueID'] in seen: i['choiceUniqueID']=rnd.randrange(2**29,2**32-1)
+    seen.add(i['choiceUniqueID'])
+ids=[i['choiceUniqueID'] for i in J['interactions']]; assert len(set(ids))==len(ids)==40
 open(p,'w',newline='\n').write(json.dumps(J))

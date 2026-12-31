@@ -5,7 +5,7 @@ NAME
 BREW - Japantown Cafe
 
 VERSION
-1.3.1
+1.4.0
 
 CATEGORY
 Locations (or the closest match offered)
@@ -64,7 +64,7 @@ To uninstall, remove it in Vortex, or delete these from your Cyberpunk 2077 fold
 - Outdoor tables, chairs and BREW umbrellas in the brand colours, with 12 seats you can use
 - A food counter with a wooden worktop, food display, sink, coffee machines, menu board and pick up area
 - Two members of staff in BREW aprons who sell all six BREW items at the till, and six customers
-- Indoor tables with six free seats you can use
+- Twelve indoor tables with twenty free seats you can use
 - Four orange leather booths with eight more seats you can use
 - Working front doors
 - Four self service vending machines selling six BREW drinks and foods
@@ -112,9 +112,15 @@ Changing or reusing your files: ask permission first.
 Selling or paywalling: not allowed. CD PROJEKT RED forbids this.
 
 FILE TO UPLOAD
-RT-BREW_JapantownCafe-1.3.1.zip, as the Main File, version 1.3.1
+RT-BREW_JapantownCafe-1.4.0.zip, as the Main File, version 1.4.0
 
 CHANGELOG
+1.4.0 - A full cafe.
+- Twelve round tables inside instead of four, with 24 chairs. Twenty of the chairs are free for you to use.
+- The bins inside are clean and new. The ones outside keep their worn look.
+- Booths: the BREW name now shows on the orange part of each bench, and you stand up beside the table instead of on it.
+- Seated customers no longer lean through the backs of their chairs.
+- The ORDER HERE sign is now a low one on the worktop, so you can see the staff. The PICK UP sign is no longer hidden by the waiting customer.
 1.3.1 - Counter fixes.
 - The lift-up flap at the pick up end now closes off the staff area. Before, it stuck out into the waiting customer.
 - The counter front is BREW orange with the BREW name on it. In 1.2.1 to 1.3.0 it came out nearly black.

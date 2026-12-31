@@ -16,7 +16,7 @@ def obj(P,I,m,loc,yaw,sc,UV=None):
         l=me.uv_layers.new()
         for k,lp in enumerate(me.loops): l.data[k].uv=UV[lp.vertex_index]
     o=bpy.data.objects.new('o',me); o.location=loc; o.rotation_euler.z=math.radians(yaw); o.scale=sc if isinstance(sc,tuple) else (sc,)*3; bpy.context.collection.objects.link(o)
-SRC=dict(booth_single='diner_sofa_01_c',booth_double='diner_sofa_01_a',booth_table='bar_table_f',showcase='showcase_b',counter_a='bar_counter_03_b',counter_b='bar_counter_03_b',counter_c='bar_counter_03_h',counter_door='bar_counter_03_swing_door')
+SRC=dict(bin_clean='brew_bin',booth_single='diner_sofa_01_c',booth_double='diner_sofa_01_a',booth_table='bar_table_f',showcase='showcase_b',counter_a='bar_counter_03_b',counter_b='bar_counter_03_b',counter_c='bar_counter_03_h',counter_door='bar_counter_03_swing_door')
 def pick(mn,n,own_):
     l=mn.lower()
     if 'glass' in l: 
@@ -24,6 +24,7 @@ def pick(mn,n,own_):
             m=bpy.data.materials.new('g'); m.use_nodes=True; p=m.node_tree.nodes['Principled BSDF']; p.inputs['Alpha'].default_value=.12; M['g']=m
         return M['g']
     if 'sofa' in l: return flat('lea',ORG,rough=.45)
+    if n=='bin_clean': return flat('org',ORG)
     if own_ and 'bar_table' not in l: return flat('org',ORG) if 'emis' in l else flat('brw',BRW,rough=.35)
     if 'furniture_mat' in l: return flat('kw',(.13,.05,.02),rough=.3)
     if 'table' in l or 'loung' in l or 'bin' in l: return flat('brw2',(.05,.02,.012))
@@ -40,7 +41,7 @@ for e in Y.L:
         D=json.load(open(f'/tmp/n/ij/{n}.mesh.json'))['Data']['RootChunk']; 
         for P,I,mn in load(n,None,'/tmp/n/ij')[0]: obj(P,I,flat('it_'+n,dict(coffee=ORG,tea=(.55,.2,.05),water=(.5,.7,.8),pastry=(.6,.3,.08),sandwich=(.75,.5,.25),noodlepot=(.8,.65,.45))[n]),loc,e['yaw'],e['s'])
         continue
-    jd='/tmp/bo/j' if os.path.exists(f'/tmp/bo/j/{SRC.get(n,n)}.mesh.json') and n.startswith('booth') else '/tmp/n/ij' if os.path.exists(f'/tmp/n/ij/{n}.mesh.json') else '/tmp/k/j'
+    jd='/tmp/n/ij' if n=='bin_clean' else '/tmp/bo/j' if os.path.exists(f'/tmp/bo/j/{SRC.get(n,n)}.mesh.json') and n.startswith('booth') else '/tmp/n/ij' if os.path.exists(f'/tmp/n/ij/{n}.mesh.json') else '/tmp/k/j'
     for P,I,mn in load(SRC.get(n,n),e['app'] if n not in SRC else None,jd)[0]: obj(P,I,pick(mn,n,n in SRC),loc,e['yaw'],e['s'])
 # room
 def slab(a0,b0,a1,b1,z0,z1,c,n):
@@ -74,5 +75,5 @@ for n,a,b,z,i,rad in Y.LIGHT:
     w=Y.world(a,b,0); l=bpy.data.lights.new(n,'POINT'); l.energy=i*.22; l.color=(1,.8,.55); l.shadow_soft_size=.1; o=bpy.data.objects.new(n,l); o.location=(w[0]-Y.O[0],w[1]-Y.O[1],z); bpy.context.collection.objects.link(o)
 def view(a,b,z,ta,tb,tz,out,lens=24):
     p=Y.world(a,b); t=Y.world(ta,tb); cam((p[0]-Y.O[0],p[1]-Y.O[1],z),(t[0]-Y.O[0],t[1]-Y.O[1],tz),lens=lens,res=(1300,760)); bpy.context.scene.render.filepath=out; bpy.ops.render.render(write_still=True)
-V=dict(back2=(18.65,4.6,1.7,17.7,6.3,.95),back=(18.55,3.9,1.75,17.6,7.0,.9),pick=(14.6,3.4,1.75,17.9,5.0,.8),seat=(.25,3.9,1.15,.1,5.3,.75),booth=(4.6,4.2,1.9,-.6,8.4,.6),over=(8.6,8,4.2,1.2,8.2,.3),door=(11.8,13.6,1.75,17.6,6.6,1.0),front=(12.6,7.4,1.7,19,7.4,1.1),tables=(12.5,9,2.6,4,8,.5),top=(15.6,7.5,5.4,18.4,7.4,.6),staff=(18.7,3.0,2.1,18.2,8,.9))
+V=dict(all=(13.6,12.9,4.6,4.4,6.4,.2),plan=(5.2,7.9,15,5.2,8,0),bend=(2.9,4.6,1.5,.3,5.9,.35),pk2=(14.4,4.0,1.75,17.9,5.0,.95),till2=(15.4,7.7,1.68,18.2,7.75,1.35),back2=(18.65,4.6,1.7,17.7,6.3,.95),back=(18.55,3.9,1.75,17.6,7.0,.9),pick=(14.6,3.4,1.75,17.9,5.0,.8),seat=(.25,3.9,1.15,.1,5.3,.75),booth=(4.6,4.2,1.9,-.6,8.4,.6),over=(8.6,8,4.2,1.2,8.2,.3),door=(11.8,13.6,1.75,17.6,6.6,1.0),front=(12.6,7.4,1.7,19,7.4,1.1),tables=(12.5,9,2.6,4,8,.5),top=(15.6,7.5,5.4,18.4,7.4,.6),staff=(18.7,3.0,2.1,18.2,8,.9))
 for k in sys.argv[1:] or V: view(*V[k],f'/tmp/c/p_{k}.png')
