@@ -1,6 +1,6 @@
 # BREW - Japantown Cafe
 
-**Version 1.6.0** | **Cyberpunk 2077 patch 2.51 with Phantom Liberty**
+**Version 1.6.1** | **Cyberpunk 2077 patch 2.51 with Phantom Liberty**
 
 Turns a boarded-up building in Japantown, Westbrook into **BREW**, a new coffee shop that's about to open — with outdoor seating, neon signs, working doors, a staffed food counter, indoor tables, a self-service corner, and its own fast travel point.
 

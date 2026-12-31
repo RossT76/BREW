@@ -114,8 +114,10 @@ Character.BREW_Guest_Man:
   uiNameplate: UINameplate.QuestSettings
 
 # The shop at the counter (opened by brew_people.reds)
+# It must not stay a VendingMachine: the game gives that type no items to show in the shop menu.
 Vendors.BREW_Counter:
   $base: Vendors.BurritoXXLVendor
+  vendorType: VendorType.Food
   localizedName: BREW
   itemStock:
     - $type: VendorItem

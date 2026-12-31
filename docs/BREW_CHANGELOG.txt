@@ -1,5 +1,8 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.6.1 - Open for orders.
+- "Order food and drink" at the till now shows all six BREW items to buy. Before, the shop opened empty.
+
 1.6.0 - Lanterns and a fuller room.
 - Three more round tables in the empty area beside the vending machines: 15 tables and 60 chairs, 56 of them free for you.
 - A lit lantern on every table inside, including the booths, like the ones on the patio. Six tables also have an ashtray.
