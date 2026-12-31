@@ -41,20 +41,31 @@ row('water',11.14,9,.12,z0,17.36,145); row('water',11.14,9,.12,z0,17.50,145); ro
 app('decoset_food_tray_a',17.46,10.9,1.0,55); app('decoset_food_tray_c',17.46,9.3,1.0,55); app('mixed_fast_food_k_takeout',17.5,8.95-.02,1.0,145) 
 # bins
 BIN=C+'bin_clean.mesh'
-bins=[(17.0,3.0),(17.55,3.0),(10.0,13.3)]
+bins=[(17.0,3.0),(17.55,3.0),(10.95,13.65)]
 for a,bb in bins: put(BIN,a,bb,0,145 if a>15 else 55)
 # tables: (a,b,[angles of the chairs seen from the table, room degrees])
 TB='brew\\furniture\\bar_table_a.mesh'; CH='brew\\furniture\\bar_lounge_chair_a.mesh'; TS=.93; CS=.95; CD=.86
-# 12 round tables in 3 columns of 4, each with 2 chairs on the diagonal
-COLS=(8.1,5.5,2.9); ROWS=(9.85,7.3,4.75,12.4)
-_spot={'T1':(8.1,9.85),'T2':(5.5,7.3),'T3':(8.1,4.75)}; _rest=[(a_,b_) for b_ in ROWS for a_ in COLS if (a_,b_) not in _spot.values()]
-tables=[(n_,*_spot[n_],(45,225)) for n_ in _spot]+[(f'T{i_+4}',a_,b_,(45,225)) for i_,(a_,b_) in enumerate(_rest)]
-chairs={}; TAKEN={'T1_1':.98,'T1_2':.98,'T3_2':1.08,'T2_1':1.08}; CDV=1.15   # free chairs stand as far from the table as the patio ones, so V has room
+# 12 round tables, 4 chairs each: (name, a, b, [(chair angle, distance, how far the chair is turned)]) ; arrangement found by scatter.py
+tables=[
+ ('T1', 8.4, 7.88, [(35.3, 1.16, -6.4), (105.4, 1.13, -10.6), (209.7, 1.1, -2.0), (325.8, 1.16, 3.4)]),
+ ('T2', 5.93, 5.68, [(4.0, 1.1, 9.1), (144.8, 1.1, 0.9), (217.8, 1.23, -4.4), (289.7, 1.2, -6.3)]),
+ ('T3', 9.0, 4.99, [(42.3, 1.1, 6.0), (111.4, 1.1, 13.1), (215.7, 1.1, 2.2), (286.8, 1.1, -9.9)]),
+ ('T4', 11.77, 4.25, [(53.7, 1.14, -7.7), (127.1, 1.1, 12.8), (196.3, 1.1, 1.6), (344.1, 1.1, -13.9)]),
+ ('T5', 2.74, 4.86, [(45.2, 1.22, -0.7), (120.2, 1.11, -9.3), (232.9, 1.11, -5.0), (312.6, 1.13, -3.9)]),
+ ('T6', 12.27, 7.36, [(59.3, 1.11, -5.7), (166.7, 1.22, 4.4), (238.3, 1.1, -0.5), (308.9, 1.1, -4.7)]),
+ ('T7', 3.3, 8.38, [(74.6, 1.16, 3.3), (147.9, 1.19, 6.6), (217.8, 1.1, -13.1), (287.7, 1.1, -2.1)]),
+ ('T8', 5.3, 9.1, [(27.5, 1.1, -7.8), (97.1, 1.1, -1.4), (247.2, 1.1, -10.3), (317.6, 1.11, 0.2)]),
+ ('T9', 10.98, 10.48, [(130.9, 1.11, -0.3), (201.2, 1.12, -2.4), (271.1, 1.1, -8.4), (340.5, 1.15, -3.2)]),
+ ('T10', 2.5, 11.87, [(42.6, 1.24, -8.7), (111.7, 1.1, -10.8), (253.9, 1.12, 1.8), (328.9, 1.15, -8.9)]),
+ ('T11', 8.79, 12.06, [(35.8, 1.23, 9.4), (109.3, 1.21, 5.7), (188.1, 1.1, -15.0), (261.2, 1.18, 2.2)]),
+ ('T12', 6.01, 12.62, [(32.1, 1.11, -8.8), (147.5, 1.1, 0.3), (217.3, 1.21, 0.3), (286.3, 1.1, -15.0)]),
+]
+chairs={}; TAKEN={'T1_1':.98,'T1_3':.98,'T3_2':1.08,'T2_1':1.08}; CDV=1.15   # free chairs stand as far from the table as the patio ones, so V has room
 for n,a,bb,an in tables:
-    put(TB,a,bb,0,55,TS,name='Inside_Table_'+n)
-    for k,g in enumerate(an):
-        r=math.radians(g); cd=TAKEN.get(f'{n}_{k+1}',CDV); ca,cb=a+cd*math.cos(r),bb+cd*math.sin(r); da,db=-math.cos(r),-math.sin(r)
-        wx,wy=da*u[0]+db*v[0],da*u[1]+db*v[1]; f=math.degrees(math.atan2(-wx,wy))  # yaw the sitter looks along
+    put(TB,a,bb,0,55+37*len(chairs),TS,name='Inside_Table_'+n)
+    for k,(g,far,turn) in enumerate(an):
+        r=math.radians(g); tk=f'{n}_{k+1}' in TAKEN; cd=TAKEN.get(f'{n}_{k+1}',far); ca,cb=a+cd*math.cos(r),bb+cd*math.sin(r); da,db=-math.cos(r),-math.sin(r)
+        wx,wy=da*u[0]+db*v[0],da*u[1]+db*v[1]; f=math.degrees(math.atan2(-wx,wy))+(0 if tk else turn)  # yaw the sitter looks along
         chairs[f'{n}_{k+1}']=(ca,cb,f); put(CH,ca,cb,0,f+90,CS,name=f'Inside_Chair_{n}_{k+1}')
 def ahead(c,d): # point d in front of a chair centre
     ca,cb,f=c; w=(-math.sin(math.radians(f)),math.cos(math.radians(f))); x,y,z=world(ca,cb); x+=w[0]*d; y+=w[1]*d; return x,y
@@ -67,12 +78,12 @@ def onTable(m,ch,d,side,yaw=0):
 def seat(ch,d=.20): x,y=ahead(chairs[ch],d); a,b=ab(x,y); return a,b,chairs[ch][2]
 NP=[('barista','rag',17.96,5.95,145.,'f','stand_bar_lean0__rh_on_rag__01'),('server','glass',18.22,8.0,145.,'m','stand__lh_glass_rh_rag__01'),
  ('browse','wait',16.25,9.9,-35.,'m',None),('pickup','phone_stand',16.35,5.1,-35.,'f','stand__2h_phone__03'),
- ('eat',"burger",*seat('T1_1'),'m',None),('chat','lean',*seat('T1_2'),'f',None),('phone','phone_sit',*seat('T3_2',.24),'f','sit_chair_lean180__2h_phone__01'),('tablet','tablet',*seat('T2_1',.24),'f','sit_chair_lean180__read_tablet__01')]
-onTable('coffee','T1_1',.74,.25); onTable('coffee','T1_2',.67,-.24); onTable('pastry','T1_2',.72,.12,30); onTable('tea','T3_2',.73,.22); onTable('coffee','T2_1',.76,-.2); onTable('sandwich','T2_1',.80,.1,70)
+ ('eat',"burger",*seat('T1_1'),'m',None),('chat','lean',*seat('T1_3'),'f',None),('phone','phone_sit',*seat('T3_2',.24),'f','sit_chair_lean180__2h_phone__01'),('tablet','tablet',*seat('T2_1',.24),'f','sit_chair_lean180__read_tablet__01')]
+onTable('coffee','T1_1',.74,.25); onTable('coffee','T1_3',.67,-.24); onTable('pastry','T1_3',.72,.12,30); onTable('tea','T3_2',.73,.22); onTable('coffee','T2_1',.76,-.2); onTable('sandwich','T2_1',.80,.1,70)
 # colliders: centre a,b, half sizes along a,b, half height
 STAFF_Z=.035   # the staff stand on the duckboard, so their hands reach the worktop
 BOX=[('Duckboard',18.27,7.75,.43,3.4,.0175),('Counter_Front',17.37,7.55,.18,3.77,.556),('Counter_Door',18.31,3.97,.70,.24,.55),('Counter_End',18.36,11.27,.66,.05,.53),('Counter_Back',19.22,7.50,.46,3.82,.525)]
-LIGHT=[('Counter_Front_Light_1',15.7,9.6,2.6,200,4.5),('Counter_Front_Light_2',15.7,7.2,2.6,200,4.5),('Counter_Front_Light_3',15.7,4.8,2.6,200,4.5),('Counter_Light_1',17.9,10.0,2.6,260,5.5),('Counter_Light_2',17.9,7.6,2.6,260,5.5),('Counter_Light_3',17.9,5.0,2.6,260,5.5),('Display_Light_1',17.40,10.6,.93,30,1.2),('Display_Light_2',17.40,9.5,.93,30,1.2)]+[(f'Tables_Light_{i_+1}',a_,b_,2.5,190,4.6) for i_,(a_,b_) in enumerate((a_,b_) for b_ in (6.0,11.1) for a_ in COLS)]
+LIGHT=[('Counter_Front_Light_1',15.7,9.6,2.6,200,4.5),('Counter_Front_Light_2',15.7,7.2,2.6,200,4.5),('Counter_Front_Light_3',15.7,4.8,2.6,200,4.5),('Counter_Light_1',17.9,10.0,2.6,260,5.5),('Counter_Light_2',17.9,7.6,2.6,260,5.5),('Counter_Light_3',17.9,5.0,2.6,260,5.5),('Display_Light_1',17.40,10.6,.93,30,1.2),('Display_Light_2',17.40,9.5,.93,30,1.2)]+[(f'Tables_Light_{i_+1}',a_,b_,2.5,190,4.6) for i_,(a_,b_) in enumerate(((3.4,6.6),(7.2,6.5),(11.2,6.2),(4.3,10.6),(7.4,10.2),(10.8,9.0)))]
 
 # booths along the right wall (its visible brick is at a -1.15): single bench, table, back-to-back bench, ... single bench
 BS=.92; BA=-1.14+BS; HD=.66*BS; SD=.76*BS; TW=1.04*BS; GAP=TW+.30; N_BOOTH=4; B0=3.25

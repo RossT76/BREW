@@ -5,7 +5,7 @@ NAME
 BREW - Japantown Cafe
 
 VERSION
-1.4.0
+1.5.0
 
 CATEGORY
 Locations (or the closest match offered)
@@ -64,7 +64,7 @@ To uninstall, remove it in Vortex, or delete these from your Cyberpunk 2077 fold
 - Outdoor tables, chairs and BREW umbrellas in the brand colours, with 12 seats you can use
 - A food counter with a wooden worktop, food display, sink, coffee machines, menu board and pick up area
 - Two members of staff in BREW aprons who sell all six BREW items at the till, and six customers
-- Twelve indoor tables with twenty free seats you can use
+- Twelve indoor tables with 44 free seats you can use
 - Four orange leather booths with eight more seats you can use
 - Working front doors
 - Four self service vending machines selling six BREW drinks and foods
@@ -112,9 +112,13 @@ Changing or reusing your files: ask permission first.
 Selling or paywalling: not allowed. CD PROJEKT RED forbids this.
 
 FILE TO UPLOAD
-RT-BREW_JapantownCafe-1.4.0.zip, as the Main File, version 1.4.0
+RT-BREW_JapantownCafe-1.5.0.zip, as the Main File, version 1.5.0
 
 CHANGELOG
+1.5.0 - Room to wander.
+- Four chairs at each of the 12 round tables: 48 chairs, 44 of them free for you.
+- The tables and chairs are now set out loosely, at different angles, like a real cafe.
+- The robots walk all over the cafe, around the tables and chairs, and choose a new way each time. They give way to you and to each other.
 1.4.0 - A full cafe.
 - Twelve round tables inside instead of four, with 24 chairs. Twenty of the chairs are free for you to use.
 - The bins inside are clean and new. The ones outside keep their worn look.

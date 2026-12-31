@@ -2,7 +2,8 @@
 -- retractable ceiling turrets inside BREW - Japantown Cafe.
 -- When either BREW robot is attacked, all 4 ceiling turrets lower/deploy as a warning
 -- and follow V WITHOUT opening fire, then retract back into the ceiling after 20s of calm.
--- The robots stroll between fixed points on the open floor and stop at each one for a while.
+-- The robots walk all over the cafe, around the tables and chairs, and stop here and there for a while.
+-- They give way to V and to each other.
 
 local TAG_NAME = "BrewRobots"
 local ROBOT_RECORD_ID = "Character.BREW_Robot"
@@ -14,12 +15,12 @@ local DEPLOY_HOLD_SECONDS = 20.0
 local ROBOTS = {
     {
         name = "BREW_Robot_1_Greeter",
-        pos = { x = -560.50, y = 932.20, z = 19.96 },
-        yaw = 145.0, -- facing the front entrance doors
+        pos = { x = -563.02, y = 936.74, z = 19.96 },
+        yaw = 55.0, -- facing the front entrance doors
     },
     {
         name = "BREW_Robot_2_Vending",
-        pos = { x = -556.80, y = 929.50, z = 19.96 },
+        pos = { x = -557.66, y = 927.00, z = 19.96 },
         yaw = -35.0, -- facing the vending machines so back & side are visible on entry
     },
 }
@@ -32,19 +33,96 @@ local TURRETS = {
     { name = "BREW_Turret_FR", pos = { x = -572.47, y = 926.27, z = 25.60 }, roll = 180.0, pitch = 0.0, yaw = -103.0 },
 }
 
--- Patrol points, in metres from the back right corner of the room:
+-- Walking points, in metres from the back right corner of the room:
 -- "a" runs along the back wall, "b" runs from the back wall towards the street.
--- Each robot has its own lane, so they never cross. The room has no navigation mesh, so they walk in
--- straight lines (ignoreNavigation) and every point and line must be clear of walls and furniture.
+-- "to" lists the points that can be reached in a straight line. The room has no navigation mesh
+-- (ignoreNavigation), so every point and line is checked against the furniture when the mod is built
+-- (source/counter/net.py). Together they cover the whole floor, around the tables and chairs.
 local ROOM = { x = -561.73, y = 918.74, z = 19.96, ax = 0.57353, ay = 0.81917, bx = -0.81880, by = 0.57408 }
-local PATROLS = {
-    { { a = 11.7, b = 6.7 }, { a = 14.2, b = 6.6 }, { a = 14.2, b = 9.8 }, { a = 10.6, b = 9.8 }, { a = 10.4, b = 6.4 } },
-    { { a = 11.6, b = 2.6 }, { a = 15.0, b = 2.6 }, { a = 8.0, b = 3.0 }, { a = 4.0, b = 2.6 } },
+-- NET START
+local POINTS = {
+    { a = 1.50, b = 1.40, to = { 5, 4, 13, 20, 21 } },
+    { a = 9.10, b = 1.40, to = { 14, 9, 10, 15, 16 } },
+    { a = 16.50, b = 1.40, to = { 18, 19, 12 } },
+    { a = 1.20, b = 2.00, to = { 5, 13, 1, 20, 21 } },
+    { a = 3.70, b = 1.60, to = { 4, 8, 6, 13, 7, 1, 21 } },
+    { a = 4.70, b = 2.30, to = { 14, 5, 23, 8, 13, 7, 22 } },
+    { a = 5.40, b = 2.30, to = { 14, 9, 5, 23, 25, 8, 6, 13, 22 } },
+    { a = 5.90, b = 1.50, to = { 14, 9, 5, 23, 15, 6, 13, 7, 22 } },
+    { a = 7.90, b = 1.60, to = { 14, 23, 15, 8, 7, 16, 2 } },
+    { a = 11.40, b = 1.50, to = { 11, 17, 15, 12, 16, 2 } },
+    { a = 12.40, b = 2.20, to = { 18, 10, 17, 19, 12, 16 } },
+    { a = 14.30, b = 1.50, to = { 11, 18, 10, 3, 17, 19 } },
+    { a = 3.50, b = 2.90, to = { 14, 5, 4, 8, 6, 7, 1, 22 } },
+    { a = 6.59, b = 3.20, to = { 26, 9, 23, 15, 8, 6, 13, 7, 2 } },
+    { a = 8.70, b = 2.60, to = { 14, 9, 10, 23, 8, 16, 2 } },
+    { a = 10.00, b = 3.20, to = { 9, 11, 10, 17, 15, 2 } },
+    { a = 12.00, b = 3.20, to = { 11, 18, 10, 12, 16 } },
+    { a = 14.30, b = 3.10, to = { 11, 3, 17, 19, 28, 12, 24, 29 } },
+    { a = 15.30, b = 3.10, to = { 11, 18, 3, 28, 12, 24, 29, 27 } },
+    { a = 1.30, b = 4.40, to = { 34, 4, 1, 21 } },
+    { a = 1.30, b = 3.60, to = { 34, 5, 4, 1, 20 } },
+    { a = 5.60, b = 4.30, to = { 8, 6, 13, 7 } },
+    { a = 7.20, b = 4.10, to = { 14, 9, 15, 8, 6, 7 } },
+    { a = 16.40, b = 4.00, to = { 18, 19, 28 } },
+    { a = 4.00, b = 4.80, to = { 7 } },
+    { a = 7.80, b = 5.47, to = { 31, 14 } },
+    { a = 13.10, b = 4.70, to = { 39, 19, 28, 29 } },
+    { a = 15.30, b = 4.60, to = { 18, 39, 40, 19, 24, 29, 27 } },
+    { a = 15.50, b = 5.30, to = { 18, 39, 40, 19, 28, 27 } },
+    { a = 4.26, b = 6.49, to = { 34, 36, 35 } },
+    { a = 7.82, b = 6.20, to = { 37, 26 } },
+    { a = 9.40, b = 6.40, to = { 38 } },
+    { a = 16.50, b = 5.90, to = { 39, 40, 49 } },
+    { a = 1.30, b = 6.71, to = { 30, 50, 41, 35, 20, 21 } },
+    { a = 2.00, b = 6.80, to = { 34, 30 } },
+    { a = 4.44, b = 7.25, to = { 30, 37 } },
+    { a = 6.47, b = 6.99, to = { 36, 31 } },
+    { a = 10.50, b = 6.70, to = { 42, 32 } },
+    { a = 14.10, b = 6.50, to = { 40, 28, 49, 44, 29, 33, 27 } },
+    { a = 15.60, b = 7.10, to = { 58, 39, 28, 49, 44, 29, 33 } },
+    { a = 1.50, b = 8.30, to = { 34, 50 } },
+    { a = 10.10, b = 7.80, to = { 38, 47 } },
+    { a = 10.98, b = 8.42, to = { 46, 57, 48, 47, 56 } },
+    { a = 13.70, b = 8.20, to = { 57, 64, 63, 58, 39, 40, 49 } },
+    { a = 6.80, b = 8.90, to = { 54 } },
+    { a = 9.60, b = 9.34, to = { 54, 43, 47, 56 } },
+    { a = 10.30, b = 8.50, to = { 46, 43, 42 } },
+    { a = 12.00, b = 9.00, to = { 43, 57, 58 } },
+    { a = 15.70, b = 8.80, to = { 57, 64, 58, 39, 40, 44, 33 } },
+    { a = 1.30, b = 9.63, to = { 34, 52, 41, 59, 66, 51 } },
+    { a = 1.90, b = 9.90, to = { 50, 52, 59 } },
+    { a = 3.19, b = 10.30, to = { 50, 61, 59, 51 } },
+    { a = 4.50, b = 9.70, to = { 59 } },
+    { a = 7.77, b = 10.31, to = { 46, 61, 62, 56, 45 } },
+    { a = 8.90, b = 10.20, to = { 56 } },
+    { a = 8.90, b = 9.50, to = { 54, 46, 43, 55, 62 } },
+    { a = 13.23, b = 9.89, to = { 43, 64, 63, 58, 48, 49, 44 } },
+    { a = 14.60, b = 10.10, to = { 57, 64, 63, 65, 73, 69, 48, 40, 49, 44 } },
+    { a = 4.20, b = 10.60, to = { 50, 52, 61, 51, 60, 53 } },
+    { a = 4.40, b = 11.20, to = { 61, 59, 70 } },
+    { a = 5.21, b = 11.04, to = { 54, 52, 59, 60 } },
+    { a = 7.30, b = 10.90, to = { 54, 56 } },
+    { a = 12.70, b = 11.20, to = { 57, 64, 58, 73, 71, 72, 68, 44 } },
+    { a = 14.00, b = 11.38, to = { 57, 63, 65, 58, 74, 73, 71, 69, 49, 72, 68, 44 } },
+    { a = 16.30, b = 11.20, to = { 64, 58, 74, 73, 69 } },
+    { a = 1.40, b = 12.20, to = { 50 } },
+    { a = 10.20, b = 12.10, to = { 71, 68 } },
+    { a = 11.10, b = 12.00, to = { 64, 63, 73, 71, 67, 72 } },
+    { a = 16.20, b = 12.30, to = { 64, 65, 58, 74, 73, 72 } },
+    { a = 4.10, b = 13.30, to = { 60 } },
+    { a = 11.10, b = 12.70, to = { 64, 63, 73, 67, 72, 68 } },
+    { a = 13.20, b = 13.30, to = { 64, 63, 74, 73, 71, 69, 68 } },
+    { a = 14.00, b = 13.20, to = { 64, 63, 65, 58, 74, 71, 69, 72, 68 } },
+    { a = 15.60, b = 13.20, to = { 64, 65, 73, 69, 72 } },
 }
+-- NET END
 local PAUSE_MIN, PAUSE_MAX = 8.0, 18.0
-local ARRIVE_DISTANCE = 0.7
-local WALK_TIMEOUT = 25.0 -- blocked for this long: give up and pick another point
-local PATROL_TICK = 0.5
+local PASS_DISTANCE = 0.40  -- close enough to a point on a gentle bend: carry on without stopping
+local STOP_DISTANCE = 0.20  -- at a sharp corner or the last point: stop there, then turn
+local GIVE_WAY = 0.95      -- metres kept clear of V and the other robot
+local MIN_TRIP = 4.0       -- a new stop is at least this far away
+local PATROL_TICK = 0.15
 local TURRET_AIM_DELAY = 1.0 -- let the turrets come down before they start turning
 
 local robotIDs = {}
@@ -201,11 +279,79 @@ local function randomPause()
     return PAUSE_MIN + math.random() * (PAUSE_MAX - PAUSE_MIN)
 end
 
-local function newWalker()
-    return { point = 1, wait = 3.0 + math.random() * 6.0 }
+-- the walking point nearest to a place in the world
+local function nearestPoint(pos)
+    local best, bestDistance = 1, math.huge
+    for i, p in ipairs(POINTS) do
+        local x, y = roomPoint(p)
+        local d = (pos.x - x) ^ 2 + (pos.y - y) ^ 2
+        if d < bestDistance then best, bestDistance = i, d end
+    end
+    return best
 end
 
-local function walkTo(entity, x, y)
+local function newWalker(pos)
+    return { at = nearestPoint(pos), wait = 3.0 + math.random() * 6.0, visits = {}, blocked = 0 }
+end
+
+-- distance from q to the line between two walking points
+local function distanceToLeg(q, from, to)
+    local ax, ay = roomPoint(POINTS[from])
+    local bx, by = roomPoint(POINTS[to])
+    local dx, dy = bx - ax, by - ay
+    local length = dx * dx + dy * dy
+    local t = length > 0.0 and ((q.x - ax) * dx + (q.y - ay) * dy) / length or 0.0
+    t = math.max(0.0, math.min(1.0, t))
+    return math.sqrt((q.x - ax - t * dx) ^ 2 + (q.y - ay - t * dy) ^ 2)
+end
+
+-- shortest way from one point to another, keeping away from the places in "avoid"
+local function findPath(from, to, avoid)
+    local cost, previous, done = { [from] = 0.0 }, {}, {}
+    while true do
+        local current
+        for i, c in pairs(cost) do
+            if not done[i] and (current == nil or c < cost[current]) then current = i end
+        end
+        if current == nil then return nil end
+        if current == to then break end
+        done[current] = true
+        for _, n in ipairs(POINTS[current].to) do
+            local p, q = POINTS[current], POINTS[n]
+            local c = cost[current] + math.sqrt((p.a - q.a) ^ 2 + (p.b - q.b) ^ 2) + 0.3
+            for _, place in ipairs(avoid) do
+                if distanceToLeg(place, current, n) < GIVE_WAY then c = c + 30.0 end
+            end
+            if cost[n] == nil or c < cost[n] then cost[n], previous[n] = c, current end
+        end
+    end
+    local path = {}
+    while to ~= from do
+        table.insert(path, 1, to)
+        to = previous[to]
+    end
+    return path
+end
+
+-- The next stop: somewhere further away that this robot has visited least, so in time it goes everywhere.
+local function chooseStop(w, avoid)
+    local best, bestScore
+    local here = POINTS[w.at]
+    for i, p in ipairs(POINTS) do
+        local far = math.sqrt((p.a - here.a) ^ 2 + (p.b - here.b) ^ 2)
+        if far >= MIN_TRIP then
+            local score = (w.visits[i] or 0) + math.random() * 0.9
+            local x, y = roomPoint(p)
+            for _, place in ipairs(avoid) do
+                if math.sqrt((place.x - x) ^ 2 + (place.y - y) ^ 2) < 2.0 then score = score + 5.0 end
+            end
+            if best == nil or score < bestScore then best, bestScore = i, score end
+        end
+    end
+    return best
+end
+
+local function walkTo(entity, x, y, last)
     local cmd
     local ok, err = pcall(function()
         local dest = NewObject("WorldPosition")
@@ -216,10 +362,10 @@ local function walkTo(entity, x, y)
         cmd.movementTarget = spec
         cmd.rotateEntityTowardsFacingTarget = false
         cmd.ignoreNavigation = true
-        cmd.desiredDistanceFromTarget = 0.3
+        cmd.desiredDistanceFromTarget = 0.1
         cmd.movementType = "Walk"
         cmd.useStart = true
-        cmd.useStop = true
+        cmd.useStop = last
         cmd.finishWhenDestinationReached = true
         cmd.alwaysUseStealth = false
         entity:GetAIControllerComponent():SendCommand(cmd)
@@ -238,45 +384,118 @@ local function stopWalking(w, entity)
     w.cmd = nil
 end
 
+-- end this trip; the robot carries on from the nearer end of the line it was on
+local function endTrip(w, entity, wait)
+    stopWalking(w, entity)
+    if w.next and entity ~= nil then
+        local pos = entity:GetWorldPosition()
+        local ax, ay = roomPoint(POINTS[w.at])
+        local bx, by = roomPoint(POINTS[w.next])
+        if (pos.x - bx) ^ 2 + (pos.y - by) ^ 2 < (pos.x - ax) ^ 2 + (pos.y - ay) ^ 2 then w.at = w.next end
+    end
+    w.next, w.path, w.wait, w.blocked = nil, nil, wait, 0
+end
+
 local function stopAllWalking()
     for i, w in pairs(walkers) do
-        stopWalking(w, robotIDs[i] and Game.FindEntityByID(robotIDs[i]) or nil)
-        w.wait = randomPause()
+        endTrip(w, robotIDs[i] and Game.FindEntityByID(robotIDs[i]) or nil, randomPause())
     end
+end
+
+-- where V and the other robot are now, and where the other robot is heading
+local function placesToAvoid(me)
+    local places = {}
+    local ok, player = pcall(Game.GetPlayer)
+    if ok and player ~= nil then
+        local p = player:GetWorldPosition()
+        places[1] = { x = p.x, y = p.y }
+    end
+    for i, w in pairs(walkers) do
+        if i ~= me then
+            if w.x then places[#places + 1] = { x = w.x, y = w.y } end
+            if w.next then
+                local x, y = roomPoint(POINTS[w.next])
+                places[#places + 1] = { x = x, y = y }
+            end
+        end
+    end
+    return places
+end
+
+local function legIsClear(from, to, places)
+    for _, place in ipairs(places) do
+        if distanceToLeg(place, from, to) < GIVE_WAY then return false end
+    end
+    return true
 end
 
 local function updateWalker(i, dt)
     local entity = robotIDs[i] and Game.FindEntityByID(robotIDs[i]) or nil
     if entity == nil or not robotFriendlyApplied[i] then
-        walkers[i] = nil -- not loaded: start again from its own spot
+        walkers[i] = nil -- not loaded: start again from where it appears
         return
     end
+    local pos = entity:GetWorldPosition()
     local w = walkers[i]
     if not w then
-        w = newWalker()
+        w = newWalker(pos)
         walkers[i] = w
     end
+    w.x, w.y = pos.x, pos.y
     if w.cmd then
         w.time = w.time + dt
-        local pos = entity:GetWorldPosition()
-        local x, y = roomPoint(PATROLS[i][w.point])
-        local arrived = math.sqrt((pos.x - x) ^ 2 + (pos.y - y) ^ 2) < ARRIVE_DISTANCE
-        if arrived or w.time > WALK_TIMEOUT then
-            if not arrived then stopWalking(w, entity) end
-            w.cmd = nil
-            w.wait = randomPause()
+        local x, y = roomPoint(POINTS[w.next])
+        if math.sqrt((pos.x - x) ^ 2 + (pos.y - y) ^ 2) < w.reach then
+            w.at, w.next, w.cmd, w.wait = w.next, nil, nil, w.reach == STOP_DISTANCE and 0.4 or 0.0
+            w.visits[w.at] = (w.visits[w.at] or 0) + 0.2
+            if #w.path == 0 then
+                w.visits[w.at] = w.visits[w.at] + 0.8
+                w.path, w.wait = nil, randomPause()
+            end
+        elseif w.time > w.limit then
+            endTrip(w, entity, 2.0) -- something is in the way
+            return
         end
+    end
+    if w.cmd or w.wait > 0.0 then
+        w.wait = w.wait - dt
         return
     end
-    w.wait = w.wait - dt
-    if w.wait > 0.0 then return end
-    -- Next stop: one step along the lane in either direction. The points form a loop.
-    local points = PATROLS[i]
-    local step = math.random() < 0.7 and 1 or -1
-    w.point = (w.point - 1 + step) % #points + 1
-    w.time = 0.0
-    w.cmd = walkTo(entity, roomPoint(points[w.point]))
-    if not w.cmd then w.wait = 60.0 end
+    local places = placesToAvoid(i)
+    if not w.path then
+        local stop = chooseStop(w, places)
+        w.path = stop and findPath(w.at, stop, places) or nil
+        if not w.path or #w.path == 0 then
+            w.path, w.wait = nil, 5.0
+            return
+        end
+    end
+    local target = w.path[1]
+    local hx, hy = roomPoint(POINTS[w.at])
+    local astray = math.sqrt((pos.x - hx) ^ 2 + (pos.y - hy) ^ 2)
+    if astray > 0.6 then target = w.at end -- stopped halfway along a line: back to its end first
+    if not legIsClear(w.at, target, places) then
+        -- give way, then look for another way round
+        w.wait = 1.5 + math.random()
+        w.blocked = w.blocked + 1
+        if w.blocked >= 2 then w.path, w.blocked = nil, 0 end
+        return
+    end
+    if target ~= w.at then table.remove(w.path, 1) end
+    local p, q = POINTS[w.at], POINTS[target]
+    w.blocked, w.next, w.time = 0, target, 0.0
+    w.limit = math.sqrt((p.a - q.a) ^ 2 + (p.b - q.b) ^ 2) / 0.4 + astray / 0.4 + 5.0
+    local stopHere = #w.path == 0 or target == w.at
+    if not stopHere then
+        -- the angle between this line and the next one
+        local r = POINTS[w.path[1]]
+        local turn = math.abs(math.atan2(r.b - q.b, r.a - q.a) - math.atan2(q.b - p.b, q.a - p.a)) % (2 * math.pi)
+        stopHere = math.min(turn, 2 * math.pi - turn) > math.rad(35)
+    end
+    w.reach = stopHere and STOP_DISTANCE or PASS_DISTANCE
+    local x, y = roomPoint(q)
+    w.cmd = walkTo(entity, x, y, stopHere)
+    if not w.cmd then w.next, w.path, w.wait = nil, nil, 60.0 end
 end
 
 local function onBrewRobotAttacked(robotEntity)

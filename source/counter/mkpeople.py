@@ -22,5 +22,5 @@ seen=set()
 for i in J['interactions']:
     while i['choiceUniqueID'] in seen: i['choiceUniqueID']=rnd.randrange(2**29,2**32-1)
     seen.add(i['choiceUniqueID'])
-ids=[i['choiceUniqueID'] for i in J['interactions']]; assert len(set(ids))==len(ids)==40
+ids=[i['choiceUniqueID'] for i in J['interactions']]; assert len(set(ids))==len(ids)==64
 open(p,'w',newline='\n').write(json.dumps(J))

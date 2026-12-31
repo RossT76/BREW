@@ -1,5 +1,10 @@
 BREW - JAPANTOWN CAFE: CHANGE LOG
 
+1.5.0 - Room to wander.
+- Four chairs at each of the 12 round tables: 48 chairs, 44 of them free for you.
+- The tables and chairs are now set out loosely, at different angles, like a real cafe.
+- The robots walk all over the cafe, around the tables and chairs, and choose a new way each time. They give way to you and to each other.
+
 1.4.0 - A full cafe.
 - Twelve round tables inside instead of four, with 24 chairs. Twenty of the chairs are free for you to use.
 - The bins inside are clean and new. The ones outside keep their worn look.
